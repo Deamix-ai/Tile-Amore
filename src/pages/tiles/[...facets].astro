@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FacetedFilters from '../../components/filters/FacetedFilters.tsx';
+import ProductCard from '../../components/ProductCard.astro';
+
+// This is a dynamic route that captures category paths like /tiles/kitchen or /tiles/bathroom/metro
+export async function getStaticPaths() {
+  // In production, this would generate paths from Shopify collections/tags
+  return [
+    { params: { facets: 'kitchen' } },
+    { params: { facets: 'bathroom' } },
+    { params: { facets: 'metro' } },
+    { params: { facets: 'marble' } },
+    { params: { facets: 'porcelain' } },
+    { params: { facets: 'bathroom/metro' } },
+    { params: { facets: 'kitchen/marble' } },
+  ];
+}
+
+const { facets } = Astro.params;
+const categoryName = facets.split('/').pop() || 'All Tiles';
+const breadcrumbs = ['Tiles', ...facets.split('/').map(f => 
+  f.charAt(0).toUpperCase() + f.slice(1)
+)];
+---
+
+<BaseLayout 
+  title={`${categoryName.charAt(0).toUpperCase() + categoryName.slice(1)} Tiles | Tile Amore`}
+  description={`Shop premium ${categoryName} tiles. High-quality ceramic, porcelain, and natural stone tiles with fast UK delivery.`}
+  canonical={`/tiles/${facets}`}
+  type="website"
+>
+  <!-- Breadcrumbs -->
+  <nav class="bg-background border-b border-border">
+    <div class="container mx-auto px-4 py-3">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li><a href="/" class="text-text-secondary hover:text-text">Home</a></li>
+        {breadcrumbs.map((crumb, index) => (
+          <li class="flex items-center">
+            <svg class="w-4 h-4 mx-2 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+            {index < breadcrumbs.length - 1 ? (
+              <a href={`/${breadcrumbs.slice(0, index + 2).join('/').toLowerCase()}`} 
+                 class="text-text-secondary hover:text-text">{crumb}</a>
+            ) : (
+              <span class="text-text font-medium">{crumb}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Category Header -->
+  <section class="py-12 bg-background">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-serif text-text mb-4">
+          {categoryName.charAt(0).toUpperCase() + categoryName.slice(1)} Tiles
+        </h1>
+        <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+          Discover our curated collection of premium {categoryName} tiles, 
+          featuring the latest designs and highest quality materials.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters and Products -->
+  <section class="py-8">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Sidebar Filters -->
+        <aside class="lg:w-1/4">
+          <div class="sticky top-8">
+            <FacetedFilters 
+              facets={{
+                material: [{ value: 'ceramic', count: 120 }, { value: 'porcelain', count: 85 }],
+                color: [{ value: 'white', count: 95 }, { value: 'black', count: 67 }],
+                size: [{ value: '30x30', count: 45 }, { value: '60x60', count: 38 }]
+              }}
+              selectedFacets={{}}
+              onFacetChange={() => {}}
+              client:load 
+            />
+          </div>
+        </aside>
+        
+        <!-- Products Grid -->
+        <main class="lg:w-3/4">
+          <div class="flex items-center justify-between mb-6">
+            <p class="text-text-secondary">
+              <span id="product-count">Loading...</span> tiles found
+            </p>
+            <select class="px-4 py-2 border border-border rounded-lg bg-background text-text">
+              <option value="relevance">Sort by Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name A-Z</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+          
+          <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Products will be populated by the React filters component -->
+            <div class="col-span-full text-center py-12 text-text-secondary">
+              <div class="animate-spin w-8 h-8 border-2 border-accent border-t-transparent rounded-full mx-auto mb-4"></div>
+              <p>Loading tiles...</p>
+            </div>
+          </div>
+          
+          <!-- Load More Button -->
+          <div class="text-center mt-12">
+            <button class="px-8 py-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors">
+              Load More Tiles
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,372 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const url = Astro.url;
+const searchParams = new URLSearchParams(url.search);
+const query = searchParams.get('q') || '';
+const category = searchParams.get('category') || '';
+const minPrice = searchParams.get('minPrice') || '';
+const maxPrice = searchParams.get('maxPrice') || '';
+const material = searchParams.get('material') || '';
+const size = searchParams.get('size') || '';
+const color = searchParams.get('color') || '';
+
+// Real search results from your search provider (Algolia, MeiliSearch, etc.)
+let searchResults: any[] = [];
+let hasError = false;
+let errorMessage = '';
+
+try {
+  // TODO: Replace with your actual search implementation
+  // Example for Algolia:
+  // const algolia = algoliasearch(import.meta.env.ALGOLIA_APP_ID, import.meta.env.PUBLIC_ALGOLIA_SEARCH_KEY);
+  // const index = algolia.initIndex(import.meta.env.ALGOLIA_INDEX_NAME);
+  // const searchResponse = await index.search(query, { 
+  //   filters: buildFilters({ minPrice, maxPrice, material, size, color }),
+  //   hitsPerPage: 20 
+  // });
+  // searchResults = searchResponse.hits;
+  
+  console.warn('Search provider not configured. Please set up Algolia, MeiliSearch, or your preferred search solution.');
+  searchResults = [];
+} catch (error) {
+  console.error('Search error:', error);
+  hasError = true;
+  errorMessage = 'Search is currently unavailable. Please try again later.';
+}
+
+// Use search results from your search provider instead of mock data
+let filteredProducts: any[] = searchResults;
+
+// Apply additional filters if needed
+if (hasError) {
+  filteredProducts = [];
+}
+
+// For real search implementations, filtering should be done in the search query
+// The results from your search provider (Algolia, MeiliSearch) should already be filtered
+// based on the query parameters passed above
+
+// Note: If you need additional client-side filtering for demo purposes, 
+// ensure your search results have the expected product structure with properties:
+// { name, description, material, category, color, price, etc. }
+
+if (maxPrice) {
+  filteredProducts = filteredProducts.filter(product =>
+    product.price <= parseFloat(maxPrice)
+  );
+}
+
+const resultCount = filteredProducts.length;
+const hasFilters = category || material || color || minPrice || maxPrice;
+
+const title = query ? `Search Results for "${query}"` : 'Search Results';
+const description = `Found ${resultCount} tiles matching your search criteria. Browse our premium collection.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container mx-auto px-4 py-12">
+    <!-- Search Header -->
+    <header class="mb-8">
+      {query ? (
+        <h1 class="text-3xl md:text-4xl font-serif text-text mb-4">
+          Search Results for "{query}"
+        </h1>
+      ) : (
+        <h1 class="text-3xl md:text-4xl font-serif text-text mb-4">
+          Search Results
+        </h1>
+      )}
+      <p class="text-text-secondary">
+        {resultCount === 0 
+          ? "No products found matching your criteria"
+          : `Showing ${resultCount} ${resultCount === 1 ? 'product' : 'products'}`
+        }
+      </p>
+    </header>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Filters Sidebar -->
+      <aside class="lg:w-1/4">
+        <div class="bg-surface rounded-lg border border-border p-6 sticky top-4">
+          <h2 class="text-lg font-semibold text-text mb-4">Refine Search</h2>
+          
+          <form method="GET" action="/search" class="space-y-6">
+            <!-- Preserve search query -->
+            {query && (
+              <input type="hidden" name="q" value={query} />
+            )}
+            
+            <!-- Category Filter -->
+            <div>
+              <label class="block text-sm font-semibold text-text mb-2">Category</label>
+              <select 
+                name="category" 
+                class="w-full p-2 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                <option value="">All Categories</option>
+                <option value="marble" selected={category === 'marble'}>Marble</option>
+                <option value="ceramic" selected={category === 'ceramic'}>Ceramic</option>
+                <option value="porcelain" selected={category === 'porcelain'}>Porcelain</option>
+                <option value="travertine" selected={category === 'travertine'}>Travertine</option>
+                <option value="mosaic" selected={category === 'mosaic'}>Mosaic</option>
+                <option value="cement" selected={category === 'cement'}>Cement</option>
+              </select>
+            </div>
+
+            <!-- Material Filter -->
+            <div>
+              <label class="block text-sm font-semibold text-text mb-2">Material</label>
+              <select 
+                name="material" 
+                class="w-full p-2 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                <option value="">All Materials</option>
+                <option value="marble" selected={material === 'marble'}>Marble</option>
+                <option value="ceramic" selected={material === 'ceramic'}>Ceramic</option>
+                <option value="porcelain" selected={material === 'porcelain'}>Porcelain</option>
+                <option value="travertine" selected={material === 'travertine'}>Travertine</option>
+                <option value="glass" selected={material === 'glass'}>Glass</option>
+                <option value="cement" selected={material === 'cement'}>Cement</option>
+              </select>
+            </div>
+
+            <!-- Color Filter -->
+            <div>
+              <label class="block text-sm font-semibold text-text mb-2">Color</label>
+              <select 
+                name="color" 
+                class="w-full p-2 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                <option value="">All Colors</option>
+                <option value="white" selected={color === 'white'}>White</option>
+                <option value="black" selected={color === 'black'}>Black</option>
+                <option value="grey" selected={color === 'grey'}>Grey</option>
+                <option value="beige" selected={color === 'beige'}>Beige</option>
+                <option value="brown" selected={color === 'brown'}>Brown</option>
+                <option value="blue" selected={color === 'blue'}>Blue</option>
+              </select>
+            </div>
+
+            <!-- Price Range -->
+            <div>
+              <label class="block text-sm font-semibold text-text mb-2">Price Range (£)</label>
+              <div class="grid grid-cols-2 gap-2">
+                <input 
+                  type="number" 
+                  name="minPrice" 
+                  placeholder="Min"
+                  value={minPrice}
+                  min="0"
+                  step="0.01"
+                  class="p-2 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent"
+                />
+                <input 
+                  type="number" 
+                  name="maxPrice" 
+                  placeholder="Max"
+                  value={maxPrice}
+                  min="0"
+                  step="0.01"
+                  class="p-2 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent"
+                />
+              </div>
+            </div>
+
+            <!-- Filter Actions -->
+            <div class="flex gap-2">
+              <button 
+                type="submit"
+                class="flex-1 bg-accent text-white hover:bg-accent-hover font-semibold py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              >
+                Apply Filters
+              </button>
+              <a 
+                href={query ? `/search?q=${encodeURIComponent(query)}` : '/search'}
+                class="bg-surface border border-border text-text hover:bg-surface-secondary font-semibold py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 text-center"
+              >
+                Clear
+              </a>
+            </div>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Results Content -->
+      <main class="lg:w-3/4">
+        <!-- Active Filters -->
+        {hasFilters && (
+          <div class="mb-6 p-4 bg-accent/5 rounded-lg border border-accent/20">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-semibold text-text">Active filters:</span>
+              
+              {category && (
+                <span class="inline-flex items-center gap-1 px-2 py-1 bg-accent/10 text-accent text-xs rounded-full">
+                  Category: {category}
+                  <a href={`/search?q=${query}&material=${material}&color=${color}&minPrice=${minPrice}&maxPrice=${maxPrice}`} class="text-accent hover:text-accent-hover">×</a>
+                </span>
+              )}
+              
+              {material && (
+                <span class="inline-flex items-center gap-1 px-2 py-1 bg-accent/10 text-accent text-xs rounded-full">
+                  Material: {material}
+                  <a href={`/search?q=${query}&category=${category}&color=${color}&minPrice=${minPrice}&maxPrice=${maxPrice}`} class="text-accent hover:text-accent-hover">×</a>
+                </span>
+              )}
+              
+              {color && (
+                <span class="inline-flex items-center gap-1 px-2 py-1 bg-accent/10 text-accent text-xs rounded-full">
+                  Color: {color}
+                  <a href={`/search?q=${query}&category=${category}&material=${material}&minPrice=${minPrice}&maxPrice=${maxPrice}`} class="text-accent hover:text-accent-hover">×</a>
+                </span>
+              )}
+              
+              {(minPrice || maxPrice) && (
+                <span class="inline-flex items-center gap-1 px-2 py-1 bg-accent/10 text-accent text-xs rounded-full">
+                  Price: £{minPrice || '0'} - £{maxPrice || '∞'}
+                  <a href={`/search?q=${query}&category=${category}&material=${material}&color=${color}`} class="text-accent hover:text-accent-hover">×</a>
+                </span>
+              )}
+              
+              <a 
+                href={query ? `/search?q=${encodeURIComponent(query)}` : '/search'}
+                class="text-xs text-accent hover:text-accent-hover font-semibold"
+              >
+                Clear all
+              </a>
+            </div>
+          </div>
+        )}
+
+        <!-- Results Grid -->
+        {resultCount === 0 ? (
+          <div class="text-center py-16">
+            <div class="w-20 h-20 bg-surface rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-text mb-2">No products found</h3>
+            <p class="text-text-secondary mb-6">Try adjusting your search terms or filters</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="/tiles"
+                class="bg-accent text-white hover:bg-accent-hover font-semibold py-2 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              >
+                View All Tiles
+              </a>
+              <a 
+                href={query ? `/search?q=${encodeURIComponent(query)}` : '/search'}
+                class="bg-surface border border-border text-text hover:bg-surface-secondary font-semibold py-2 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              >
+                Clear Filters
+              </a>
+            </div>
+
+            <!-- Search Suggestions -->
+            <div class="mt-8 p-4 bg-surface rounded-lg border border-border">
+              <h4 class="font-semibold text-text mb-3">Popular searches:</h4>
+              <div class="flex flex-wrap gap-2">
+                <a href="/search?q=marble" class="px-3 py-1 bg-background border border-border rounded-full text-sm text-text hover:border-accent transition-colors">marble</a>
+                <a href="/search?q=subway" class="px-3 py-1 bg-background border border-border rounded-full text-sm text-text hover:border-accent transition-colors">subway tiles</a>
+                <a href="/search?q=bathroom" class="px-3 py-1 bg-background border border-border rounded-full text-sm text-text hover:border-accent transition-colors">bathroom</a>
+                <a href="/search?q=kitchen" class="px-3 py-1 bg-background border border-border rounded-full text-sm text-text hover:border-accent transition-colors">kitchen</a>
+                <a href="/search?q=mosaic" class="px-3 py-1 bg-background border border-border rounded-full text-sm text-text hover:border-accent transition-colors">mosaic</a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <!-- Sort Options -->
+            <div class="flex justify-between items-center mb-6">
+              <p class="text-text-secondary text-sm">
+                {resultCount} {resultCount === 1 ? 'result' : 'results'}
+              </p>
+              
+              <select class="p-2 border border-border rounded-lg bg-background text-text text-sm focus:outline-none focus:ring-2 focus:ring-accent">
+                <option>Sort by: Relevance</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Name: A to Z</option>
+                <option>Newest First</option>
+              </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              {filteredProducts.map(product => {
+                // Convert search result to match TileProduct type expected by ProductCard
+                const tileProduct = {
+                  id: product.id.toString(),
+                  handle: product.slug,
+                  title: product.name,
+                  brand: 'Premium Tiles',
+                  style: [product.category],
+                  colour: [product.color],
+                  room: ['bathroom', 'kitchen'],
+                  size: product.size,
+                  finish: 'Glossy',
+                  material: product.material,
+                  thicknessMm: 8,
+                  boxCoverageM2: 1.2,
+                  tilesPerBox: 12,
+                  pricePerM2GBP: product.price,
+                  pricePerBoxGBP: product.price * 1.2,
+                  samplePriceGBP: 2.99,
+                  images: [{ 
+                    url: product.image, 
+                    alt: product.name,
+                    width: 400,
+                    height: 400
+                  }],
+                  seo: {
+                    title: product.name,
+                    description: product.description
+                  },
+                  stockStatus: 'in_stock' as const,
+                  variants: [{
+                    id: product.id.toString(),
+                    title: 'Default'
+                  }],
+                  breadcrumb: ['Home', 'Tiles', product.category]
+                };
+                
+                return (
+                  <ProductCard 
+                    product={tileProduct}
+                    showCompare={true}
+                  />
+                );
+              })}
+            </div>
+
+            <!-- Pagination (placeholder) -->
+            <div class="mt-12 flex justify-center">
+              <nav class="flex items-center gap-2" aria-label="Pagination">
+                <button disabled class="p-2 text-text-secondary bg-surface border border-border rounded-lg cursor-not-allowed">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                  </svg>
+                </button>
+                
+                <button class="px-3 py-2 bg-accent text-white rounded-lg font-semibold">1</button>
+                <button class="px-3 py-2 text-text hover:bg-surface border border-border rounded-lg">2</button>
+                <button class="px-3 py-2 text-text hover:bg-surface border border-border rounded-lg">3</button>
+                <span class="px-2 text-text-secondary">...</span>
+                <button class="px-3 py-2 text-text hover:bg-surface border border-border rounded-lg">12</button>
+                
+                <button class="p-2 text-text hover:text-accent hover:bg-surface border border-border rounded-lg">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+              </nav>
+            </div>
+          </>
+        )}
+      </main>
+    </div>
+  </div>
+</BaseLayout>

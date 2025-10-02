@@ -1,0 +1,87 @@
+---
+// Simple delivery demonstration component
+import { calculateCartDelivery, formatDeliveryCost, type CartItem } from '../lib/delivery';
+
+// Example cart items to demonstrate delivery calculation
+const exampleCart: CartItem[] = [
+  {
+    brand: "Ca' Pietra",
+    pricePerM2GBP: 85.00,
+    quantity: 5, // 5 m²
+    totalPrice: 425.00 // 5 * 85
+  },
+  {
+    brand: "London Ceramics", 
+    pricePerM2GBP: 28.50,
+    quantity: 10, // 10 m²
+    totalPrice: 285.00 // 10 * 28.50
+  }
+];
+
+const deliveryCalculation = calculateCartDelivery(exampleCart);
+---
+
+<div class="bg-surface p-6 rounded-lg border border-border">
+  <h3 class="text-xl font-semibold mb-4">Delivery Calculator Demo</h3>
+  
+  <div class="space-y-4">
+    <div>
+      <h4 class="font-medium mb-2">Sample Cart Items:</h4>
+      <ul class="space-y-2 text-sm">
+        {exampleCart.map(item => (
+          <li class="flex justify-between">
+            <span>{item.brand || 'Default Brand'} - {item.quantity}m²</span>
+            <span>£{item.totalPrice.toFixed(2)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    
+    <div class="border-t pt-4">
+      <h4 class="font-medium mb-2">Delivery Breakdown:</h4>
+      <div class="space-y-2 text-sm">
+        {Object.entries(deliveryCalculation.deliveryByBrand).map(([brand, delivery]) => (
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-medium">{brand}</span>
+              {delivery.note && (
+                <span class="text-xs text-text-secondary ml-2">({delivery.note})</span>
+              )}
+            </div>
+            <div class="text-right">
+              <div class={delivery.isFree ? 'text-success font-medium' : ''}>
+                {formatDeliveryCost(delivery.cost)}
+              </div>
+              {!delivery.isFree && delivery.amountToFreeDelivery && delivery.amountToFreeDelivery > 0 && (
+                <div class="text-xs text-text-secondary">
+                  Add £{delivery.amountToFreeDelivery.toFixed(2)} for free delivery
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    
+    <div class="border-t pt-4 flex justify-between items-center font-semibold">
+      <span>Total Delivery Cost:</span>
+      <span class="text-lg">
+        {formatDeliveryCost(deliveryCalculation.totalDeliveryCost)}
+      </span>
+    </div>
+    
+    {deliveryCalculation.hasMultipleBrands && (
+      <div class="bg-info bg-opacity-10 p-3 rounded text-sm">
+        <div class="flex items-start">
+          <svg class="w-4 h-4 mt-0.5 mr-2 text-info" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+          </svg>
+          <div>
+            <strong>Multiple Brands:</strong> Different delivery costs apply per brand. 
+            Premium brands like Ca' Pietra have higher delivery costs but also higher free delivery thresholds.
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</div>

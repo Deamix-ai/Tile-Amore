@@ -1,0 +1,209 @@
+---
+import type { TileProduct } from '../lib/types';
+import { getCloudflareImageUrl, extractImageId } from '../lib/image';
+import { getDeliveryRulesForBrand, formatDeliveryCost, isPremiumDeliveryBrand } from '../lib/delivery';
+import ProductCardActions from './ui/ProductCardActions.tsx';
+
+export interface Props {
+  product: TileProduct;
+  className?: string;
+  showSample?: boolean;
+  showCompare?: boolean;
+}
+
+const {
+  product,
+  className = '',
+  showSample = true,
+  showCompare = false,
+} = Astro.props;
+
+// Get optimized image URL
+const imageId = extractImageId(product.images[0]?.url || '');
+const imageUrl = getCloudflareImageUrl(imageId, {
+  width: 400,
+  height: 400,
+  fit: 'cover',
+  quality: 85,
+  format: 'auto',
+});
+
+// Generate product URL
+const productUrl = `/tiles/${product.style[0]?.toLowerCase().replace(/\s+/g, '-') || 'tile'}/${product.handle}`;
+
+// Format price display
+const formatPrice = (price: number) => `£${price.toFixed(2)}`;
+const priceDisplay = product.pricePerM2GBP > 0 ? formatPrice(product.pricePerM2GBP) : 'Price on request';
+
+// Get delivery information for this brand
+const deliveryRules = getDeliveryRulesForBrand(product.brand);
+const isPremiumDelivery = isPremiumDeliveryBrand(product.brand);
+const showDeliveryInfo = isPremiumDelivery || deliveryRules.cost > 10;
+---
+
+<article class={`group bg-surface rounded-lg border border-border hover:border-accent hover:shadow-lg transition-all duration-medium ${className}`}>
+  <!-- Product Image -->
+  <div class="relative overflow-hidden rounded-t-lg">
+    <a href={productUrl} class="block">
+      <picture>
+        <source 
+          srcset={`${imageUrl}&format=avif`} 
+          type="image/avif"
+        >
+        <source 
+          srcset={`${imageUrl}&format=webp`} 
+          type="image/webp"
+        >
+        <img
+          src={imageUrl}
+          alt={product.images[0]?.alt || product.title}
+          width="400"
+          height="400"
+          class="w-full h-48 md:h-64 object-cover group-hover:scale-105 transition-transform duration-medium"
+          loading="lazy"
+          decoding="async"
+        >
+      </picture>
+    </a>
+    
+    <!-- Stock Status Badge -->
+    {product.stockStatus === 'backorder' && (
+      <div class="absolute top-3 left-3">
+        <span class="bg-warning text-white text-xs font-semibold px-2 py-1 rounded">
+          Backorder
+        </span>
+      </div>
+    )}
+    
+    <!-- Compare Button -->
+    {showCompare && (
+      <button 
+        class="absolute top-3 right-3 p-2 bg-white hover:bg-gray-50 rounded-full shadow-md opacity-80 hover:opacity-100 group-hover:opacity-100 transition-all duration-medium focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 z-10"
+        aria-label={`Add ${product.title} to compare`}
+        data-product-handle={product.handle}
+        data-compare-toggle
+      >
+        <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+      </button>
+    )}
+  </div>
+  
+  <!-- Product Information -->
+  <div class="p-4">
+    <!-- Product Title & Brand -->
+    <div class="mb-2">
+      <h3 class="font-semibold text-lg mb-1 group-hover:text-accent transition-colors">
+        <a href={productUrl} class="stretched-link">
+          {product.title}
+        </a>
+      </h3>
+      
+      {product.brand && (
+        <p class="text-sm text-text-secondary">
+          {product.brand}
+        </p>
+      )}
+    </div>
+    
+    <!-- Product Specifications -->
+    <div class="mb-3 space-y-1">
+      <div class="flex items-center text-sm text-text-secondary">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+        </svg>
+        <span>{product.size}</span>
+      </div>
+      
+      <div class="flex items-center text-sm text-text-secondary">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a4 4 0 001-4V5z"></path>
+        </svg>
+        <span>{product.finish}</span>
+      </div>
+      
+      {product.rectified && (
+        <div class="flex items-center text-sm text-success">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          <span>Rectified</span>
+        </div>
+      )}
+    </div>
+    
+    <!-- Price Display -->
+    <div class="mb-4">
+      <div class="flex items-baseline space-x-2">
+        <span class="text-xl font-bold text-accent">{priceDisplay}</span>
+        {product.pricePerM2GBP > 0 && (
+          <span class="text-sm text-text-muted">per m²</span>
+        )}
+      </div>
+      
+      {product.pricePerBoxGBP && product.boxCoverageM2 && (
+        <div class="text-sm text-text-secondary mt-1">
+          {formatPrice(product.pricePerBoxGBP)} per box ({product.boxCoverageM2}m²)
+        </div>
+      )}
+      
+      <!-- Delivery Information -->
+      {showDeliveryInfo && (
+        <div class="flex items-center text-sm mt-2">
+          <svg class="w-4 h-4 mr-2 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
+          <span class={isPremiumDelivery ? 'text-warning font-medium' : 'text-text-secondary'}>
+            {formatDeliveryCost(deliveryRules.cost)} delivery
+          </span>
+          {isPremiumDelivery && (
+            <span class="ml-1 text-xs text-text-muted">
+              (Free over {formatDeliveryCost(deliveryRules.freeThreshold)})
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="space-y-2 relative z-10">
+      <div class="flex gap-2">
+        {showSample && product.samplePriceGBP && (
+          <button 
+            class="flex-1 bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-10 px-4 py-2 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            data-product-handle={product.handle}
+            data-action="add-sample"
+          >
+            Sample {formatPrice(product.samplePriceGBP)}
+          </button>
+        )}
+        
+        <a 
+          href={productUrl}
+          class="flex-1 bg-surface border border-border text-text hover:bg-surface-secondary hover:border-accent font-semibold h-10 px-4 py-2 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center inline-flex items-center justify-center"
+        >
+          View Details
+        </a>
+      </div>
+      
+      {showCompare && (
+        <div class="flex justify-center">
+          <ProductCardActions product={product} client:load />
+        </div>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .stretched-link::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    content: "";
+  }
+</style>

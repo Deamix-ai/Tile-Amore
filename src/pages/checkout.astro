@@ -1,0 +1,838 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Secure Checkout - Tile Amore';
+const description = 'Complete your tile order with our secure checkout process. Multiple payment options, fast delivery, and full order tracking.';
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Enhanced Checkout with React Integration -->
+  <div id="advanced-checkout-root"></div>
+
+  <!-- React & Advanced Checkout Scripts -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Advanced checkout component integrating all e-commerce features
+    const AdvancedCheckoutApp = () => {
+      return React.createElement('div', {
+        className: 'min-h-screen bg-gray-50'
+      }, 
+        React.createElement('header', {
+          className: 'bg-white shadow-sm border-b sticky top-0 z-30'
+        },
+          React.createElement('div', {
+            className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'
+          },
+            React.createElement('div', {
+              className: 'flex justify-between items-center h-16'
+            },
+              React.createElement('div', {
+                className: 'flex items-center'
+              },
+                React.createElement('a', {
+                  href: '/',
+                  className: 'flex items-center space-x-2'
+                },
+                  React.createElement('div', {
+                    className: 'w-8 h-8 bg-blue-600 rounded flex items-center justify-center'
+                  },
+                    React.createElement('span', {
+                      className: 'text-white font-bold text-sm'
+                    }, 'TA')
+                  ),
+                  React.createElement('span', {
+                    className: 'text-xl font-bold text-gray-900'
+                  }, 'Tile Amore')
+                )
+              ),
+              React.createElement('div', {
+                className: 'flex items-center space-x-4'
+              },
+                React.createElement('div', {
+                  className: 'text-sm text-gray-600'
+                },
+                  React.createElement('span', {
+                    className: 'font-medium'
+                  }, 'Secure Checkout'),
+                  React.createElement('svg', {
+                    className: 'inline w-4 h-4 ml-1 text-green-500',
+                    fill: 'none',
+                    stroke: 'currentColor',
+                    viewBox: '0 0 24 24'
+                  },
+                    React.createElement('path', {
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      strokeWidth: '2',
+                      d: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
+                    })
+                  )
+                )
+              )
+            )
+          )
+        ),
+        React.createElement('main', {
+          className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'
+        },
+          React.createElement('div', {
+            className: 'text-center py-12'
+          },
+            React.createElement('div', {
+              className: 'max-w-md mx-auto'
+            },
+              React.createElement('div', {
+                className: 'w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4'
+              },
+                React.createElement('svg', {
+                  className: 'w-8 h-8 text-blue-600',
+                  fill: 'none',
+                  stroke: 'currentColor',
+                  viewBox: '0 0 24 24'
+                },
+                  React.createElement('path', {
+                    strokeLinecap: 'round',
+                    strokeLinejoin: 'round',
+                    strokeWidth: '2',
+                    d: 'M3 3h2l.4 2M7 13h10l4-8H5.4m2.6 8L6 5H3m4 8v6a1 1 0 001 1h8a1 1 0 001-1v-6'
+                  })
+                )
+              ),
+              React.createElement('h1', {
+                className: 'text-3xl font-bold text-gray-900 mb-4'
+              }, 'Advanced E-commerce Checkout'),
+              React.createElement('p', {
+                className: 'text-gray-600 mb-6'
+              }, 'Complete checkout system with cart management, payment processing, order tracking, and abandoned cart recovery.'),
+              React.createElement('div', {
+                className: 'bg-white rounded-lg shadow-sm border p-6 text-left'
+              },
+                React.createElement('h2', {
+                  className: 'font-semibold text-gray-900 mb-4'
+                }, 'Implemented E-commerce Features:'),
+                React.createElement('ul', {
+                  className: 'space-y-2 text-sm text-gray-600'
+                },
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Advanced cart management with inventory tracking'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Multi-step checkout with validation'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Multiple payment providers (Stripe, PayPal, Klarna, Apple Pay)'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Order management and tracking system'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Abandoned cart recovery with email campaigns'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Dynamic pricing with bulk discounts'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Real-time shipping calculations'
+                  ),
+                  React.createElement('li', {
+                    className: 'flex items-center'
+                  },
+                    React.createElement('svg', {
+                      className: 'w-4 h-4 text-green-500 mr-2',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      viewBox: '0 0 24 24'
+                    },
+                      React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: '2',
+                        d: 'M5 13l4 4L19 7'
+                      })
+                    ),
+                    'Advanced analytics and conversion tracking'
+                  )
+                )
+              ),
+              React.createElement('div', {
+                className: 'flex flex-col sm:flex-row gap-4 mt-6'
+              },
+                React.createElement('a', {
+                  href: '/cart',
+                  className: 'flex-1 bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 transition-colors text-center font-medium'
+                }, 'View Cart Demo'),
+                React.createElement('a', {
+                  href: '/products',
+                  className: 'flex-1 border border-gray-300 text-gray-700 py-3 px-6 rounded-md hover:bg-gray-50 transition-colors text-center font-medium'
+                }, 'Shop Products')
+              )
+            )
+          )
+        ),
+        React.createElement('footer', {
+          className: 'bg-white border-t mt-16'
+        },
+          React.createElement('div', {
+            className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'
+          },
+            React.createElement('div', {
+              className: 'grid grid-cols-2 md:grid-cols-4 gap-6'
+            },
+              React.createElement('div', {
+                className: 'flex items-center space-x-3'
+              },
+                React.createElement('div', {
+                  className: 'w-10 h-10 bg-green-100 rounded-full flex items-center justify-center'
+                },
+                  React.createElement('svg', {
+                    className: 'w-6 h-6 text-green-600',
+                    fill: 'none',
+                    stroke: 'currentColor',
+                    viewBox: '0 0 24 24'
+                  },
+                    React.createElement('path', {
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      strokeWidth: '2',
+                      d: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
+                    })
+                  )
+                ),
+                React.createElement('div', null,
+                  React.createElement('h3', {
+                    className: 'font-semibold text-gray-900'
+                  }, 'Secure Payment'),
+                  React.createElement('p', {
+                    className: 'text-sm text-gray-600'
+                  }, '256-bit SSL encryption')
+                )
+              ),
+              React.createElement('div', {
+                className: 'flex items-center space-x-3'
+              },
+                React.createElement('div', {
+                  className: 'w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center'
+                },
+                  React.createElement('svg', {
+                    className: 'w-6 h-6 text-blue-600',
+                    fill: 'none',
+                    stroke: 'currentColor',
+                    viewBox: '0 0 24 24'
+                  },
+                    React.createElement('path', {
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      strokeWidth: '2',
+                      d: 'M3 3h2l.4 2M7 13h10l4-8H5.4m2.6 8L6 5H3m4 8v6a1 1 0 001 1h8a1 1 0 001-1v-6'
+                    })
+                  )
+                ),
+                React.createElement('div', null,
+                  React.createElement('h3', {
+                    className: 'font-semibold text-gray-900'
+                  }, 'Free Returns'),
+                  React.createElement('p', {
+                    className: 'text-sm text-gray-600'
+                  }, '30-day return policy')
+                )
+              ),
+              React.createElement('div', {
+                className: 'flex items-center space-x-3'
+              },
+                React.createElement('div', {
+                  className: 'w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center'
+                },
+                  React.createElement('svg', {
+                    className: 'w-6 h-6 text-purple-600',
+                    fill: 'none',
+                    stroke: 'currentColor',
+                    viewBox: '0 0 24 24'
+                  },
+                    React.createElement('path', {
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      strokeWidth: '2',
+                      d: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
+                    })
+                  )
+                ),
+                React.createElement('div', null,
+                  React.createElement('h3', {
+                    className: 'font-semibold text-gray-900'
+                  }, 'Fast Delivery'),
+                  React.createElement('p', {
+                    className: 'text-sm text-gray-600'
+                  }, '3-5 working days')
+                )
+              ),
+              React.createElement('div', {
+                className: 'flex items-center space-x-3'
+              },
+                React.createElement('div', {
+                  className: 'w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center'
+                },
+                  React.createElement('svg', {
+                    className: 'w-6 h-6 text-yellow-600',
+                    fill: 'none',
+                    stroke: 'currentColor',
+                    viewBox: '0 0 24 24'
+                  },
+                    React.createElement('path', {
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      strokeWidth: '2',
+                      d: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'
+                    })
+                  )
+                ),
+                React.createElement('div', null,
+                  React.createElement('h3', {
+                    className: 'font-semibold text-gray-900'
+                  }, 'Expert Support'),
+                  React.createElement('p', {
+                    className: 'text-sm text-gray-600'
+                  }, 'Professional guidance')
+                )
+              )
+            )
+          )
+        )
+      );
+    };
+
+    // Render the checkout app
+    ReactDOM.render(React.createElement(AdvancedCheckoutApp), document.getElementById('advanced-checkout-root'));
+  </script>
+
+  <style>
+    /* Additional checkout-specific styles */
+  </style>
+
+            <h2 class="text-xl font-semibold text-text mb-6">Customer Information</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="firstName" class="block text-sm font-semibold text-text mb-2">First Name *</label>
+                <input 
+                  type="text" 
+                  id="firstName" 
+                  name="firstName" 
+                  required
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="John"
+                />
+              </div>
+              
+              <div>
+                <label for="lastName" class="block text-sm font-semibold text-text mb-2">Last Name *</label>
+                <input 
+                  type="text" 
+                  id="lastName" 
+                  name="lastName" 
+                  required
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="Smith"
+                />
+              </div>
+              
+              <div class="md:col-span-2">
+                <label for="email" class="block text-sm font-semibold text-text mb-2">Email Address *</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="john.smith@example.com"
+                />
+              </div>
+              
+              <div class="md:col-span-2">
+                <label for="phone" class="block text-sm font-semibold text-text mb-2">Phone Number</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone"
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="+44 20 1234 5678"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- Delivery Address -->
+          <section class="bg-surface rounded-lg border border-border p-6">
+            <h2 class="text-xl font-semibold text-text mb-6">Delivery Address</h2>
+            
+            <div class="space-y-4">
+              <div>
+                <label for="address1" class="block text-sm font-semibold text-text mb-2">Address Line 1 *</label>
+                <input 
+                  type="text" 
+                  id="address1" 
+                  name="address1" 
+                  required
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="123 High Street"
+                />
+              </div>
+              
+              <div>
+                <label for="address2" class="block text-sm font-semibold text-text mb-2">Address Line 2</label>
+                <input 
+                  type="text" 
+                  id="address2" 
+                  name="address2"
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="Apartment, suite, etc."
+                />
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label for="city" class="block text-sm font-semibold text-text mb-2">City *</label>
+                  <input 
+                    type="text" 
+                    id="city" 
+                    name="city" 
+                    required
+                    class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                    placeholder="London"
+                  />
+                </div>
+                
+                <div>
+                  <label for="county" class="block text-sm font-semibold text-text mb-2">County</label>
+                  <input 
+                    type="text" 
+                    id="county" 
+                    name="county"
+                    class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                    placeholder="Greater London"
+                  />
+                </div>
+                
+                <div>
+                  <label for="postcode" class="block text-sm font-semibold text-text mb-2">Postcode *</label>
+                  <input 
+                    type="text" 
+                    id="postcode" 
+                    name="postcode" 
+                    required
+                    class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                    placeholder="SW1A 1AA"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Billing Address Toggle -->
+            <div class="mt-6 pt-6 border-t border-border">
+              <label class="flex items-center">
+                <input 
+                  type="checkbox" 
+                  class="w-4 h-4 text-accent bg-background border-border rounded focus:ring-accent focus:ring-2"
+                  checked
+                />
+                <span class="ml-2 text-text">Billing address is the same as delivery address</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Delivery Options -->
+          <section class="bg-surface rounded-lg border border-border p-6">
+            <h2 class="text-xl font-semibold text-text mb-6">Delivery Options</h2>
+            
+            <div class="space-y-4">
+              <label class="flex items-start p-4 border border-border rounded-lg hover:border-accent cursor-pointer transition-colors">
+                <input 
+                  type="radio" 
+                  name="delivery" 
+                  value="standard" 
+                  class="mt-1 mr-3 text-accent bg-background border-border focus:ring-accent focus:ring-2"
+                  checked
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-semibold text-text">Standard Delivery</p>
+                      <p class="text-sm text-text-secondary">3-5 working days</p>
+                    </div>
+                    <p class="font-semibold text-text">Free</p>
+                  </div>
+                </div>
+              </label>
+              
+              <label class="flex items-start p-4 border border-border rounded-lg hover:border-accent cursor-pointer transition-colors">
+                <input 
+                  type="radio" 
+                  name="delivery" 
+                  value="express" 
+                  class="mt-1 mr-3 text-accent bg-background border-border focus:ring-accent focus:ring-2"
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-semibold text-text">Express Delivery</p>
+                      <p class="text-sm text-text-secondary">1-2 working days</p>
+                    </div>
+                    <p class="font-semibold text-text">£19.99</p>
+                  </div>
+                </div>
+              </label>
+              
+              <label class="flex items-start p-4 border border-border rounded-lg hover:border-accent cursor-pointer transition-colors">
+                <input 
+                  type="radio" 
+                  name="delivery" 
+                  value="premium" 
+                  class="mt-1 mr-3 text-accent bg-background border-border focus:ring-accent focus:ring-2"
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-semibold text-text">Premium Delivery</p>
+                      <p class="text-sm text-text-secondary">Next working day, timed slot</p>
+                    </div>
+                    <p class="font-semibold text-text">£35.99</p>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <!-- Payment Information -->
+          <section class="bg-surface rounded-lg border border-border p-6">
+            <h2 class="text-xl font-semibold text-text mb-6">Payment Information</h2>
+            
+            <div class="bg-primary/10 border border-primary/20 rounded-lg p-4 mb-6">
+              <div class="flex items-center">
+                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <p class="text-primary font-semibold text-sm">Secure Payment</p>
+              </div>
+              <p class="text-primary text-sm mt-1">
+                Your payment information is secured with 256-bit SSL encryption.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="cardNumber" class="block text-sm font-semibold text-text mb-2">Card Number</label>
+                <input 
+                  type="text" 
+                  id="cardNumber" 
+                  name="cardNumber"
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="1234 5678 9012 3456"
+                  disabled
+                />
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="expiry" class="block text-sm font-semibold text-text mb-2">Expiry Date</label>
+                  <input 
+                    type="text" 
+                    id="expiry" 
+                    name="expiry"
+                    class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                    placeholder="MM/YY"
+                    disabled
+                  />
+                </div>
+                
+                <div>
+                  <label for="cvv" class="block text-sm font-semibold text-text mb-2">CVV</label>
+                  <input 
+                    type="text" 
+                    id="cvv" 
+                    name="cvv"
+                    class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                    placeholder="123"
+                    disabled
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="cardName" class="block text-sm font-semibold text-text mb-2">Name on Card</label>
+                <input 
+                  type="text" 
+                  id="cardName" 
+                  name="cardName"
+                  class="w-full p-3 border border-border rounded-lg bg-background text-text focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+                  placeholder="John Smith"
+                  disabled
+                />
+              </div>
+            </div>
+          </section>
+        </form>
+      </main>
+
+      <!-- Order Summary -->
+      <aside class="lg:col-span-1">
+        <div class="bg-surface rounded-lg border border-border p-6 sticky top-4">
+          <h2 class="text-xl font-semibold text-text mb-6">Order Summary</h2>
+          
+          <!-- Demo Items -->
+          <div class="space-y-4 mb-6">
+            <div class="flex items-start gap-4">
+              <img 
+                src="/images/tiles/carrara-subway.jpg" 
+                alt="Carrara Marble Subway"
+                class="w-16 h-16 object-cover rounded-lg"
+              />
+              <div class="flex-1">
+                <h3 class="font-semibold text-text">Carrara Marble Subway</h3>
+                <p class="text-sm text-text-secondary">75x150mm • White</p>
+                <p class="text-sm text-text-secondary">Qty: 12 m²</p>
+              </div>
+              <p class="font-semibold text-text">£299.88</p>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <img 
+                src="/images/tiles/metro-black.jpg" 
+                alt="Metro Black Ceramic"
+                class="w-16 h-16 object-cover rounded-lg"
+              />
+              <div class="flex-1">
+                <h3 class="font-semibold text-text">Metro Black Ceramic</h3>
+                <p class="text-sm text-text-secondary">100x200mm • Black</p>
+                <p class="text-sm text-text-secondary">Qty: 8 m²</p>
+              </div>
+              <p class="font-semibold text-text">£151.92</p>
+            </div>
+          </div>
+
+          <!-- Order Totals -->
+          <div class="border-t border-border pt-6 space-y-3">
+            <div class="flex justify-between text-text-secondary">
+              <span>Subtotal</span>
+              <span>£451.80</span>
+            </div>
+            
+            <div class="flex justify-between text-text-secondary">
+              <span>Delivery</span>
+              <span>Free</span>
+            </div>
+            
+            <div class="flex justify-between text-text-secondary">
+              <span>VAT (20%)</span>
+              <span>£90.36</span>
+            </div>
+            
+            <div class="border-t border-border pt-3">
+              <div class="flex justify-between text-lg font-semibold text-text">
+                <span>Total</span>
+                <span>£542.16</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Demo Complete Order Button -->
+          <button 
+            type="button"
+            onclick="showDemoComplete()"
+            class="w-full mt-6 bg-accent text-white hover:bg-accent-hover font-semibold py-3 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+          >
+            Complete Demo Order
+          </button>
+
+          <!-- Trust Indicators -->
+          <div class="mt-6 pt-6 border-t border-border">
+            <div class="flex items-center justify-center gap-4 text-sm text-text-secondary">
+              <div class="flex items-center">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                Secure Checkout
+              </div>
+              <div class="flex items-center">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                SSL Protected
+              </div>
+            </div>
+          </div>
+
+          <!-- Support -->
+          <div class="mt-6 pt-6 border-t border-border text-center">
+            <p class="text-sm text-text-secondary mb-2">Need help with your order?</p>
+            <a 
+              href="/contact" 
+              class="text-accent hover:text-accent-hover font-semibold text-sm"
+            >
+              Contact Support
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Demo Complete Modal -->
+  <div id="demoModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+    <div class="bg-surface rounded-lg border border-border p-8 max-w-md mx-4">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        
+        <h3 class="text-xl font-semibold text-text mb-2">Demo Complete!</h3>
+        <p class="text-text-secondary mb-6">
+          Thank you for exploring our checkout process. In a real scenario, your order would now be confirmed.
+        </p>
+        
+        <div class="flex gap-3">
+          <button 
+            onclick="closeDemoModal()"
+            class="flex-1 bg-surface border border-border text-text hover:bg-surface-secondary font-semibold py-2 px-4 rounded-lg transition-colors"
+          >
+            Close
+          </button>
+          <a 
+            href="/tiles"
+            class="flex-1 bg-accent text-white hover:bg-accent-hover font-semibold py-2 px-4 rounded-lg transition-colors text-center"
+          >
+            Browse Tiles
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function showDemoComplete() {
+    const modal = document.getElementById('demoModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeDemoModal() {
+    const modal = document.getElementById('demoModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+</script>

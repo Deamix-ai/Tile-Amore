@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+const title = "Premium Wall & Floor Tiles | Tile Amore";
+const description = "Discover our complete collection of premium wall and floor tiles. From contemporary metro tiles to luxury marble, find the perfect tiles for your home.";
+
+// Real data from your CMS, database, or Shopify collections
+const categories = await getProductCategories();
+const styles = await getProductStyles();
+const materials = await getProductMaterials();
+
+// Fallback data if API fails - replace with real data
+async function getProductCategories() {
+  try {
+    // TODO: Fetch from your CMS/database
+    return ['kitchen', 'bathroom', 'living', 'outdoor'];
+  } catch (error) {
+    console.error('Failed to fetch categories:', error);
+    return [];
+  }
+}
+
+async function getProductStyles() {
+  try {
+    // TODO: Fetch from your CMS/database
+    return ['Metro', 'Marble', 'Hexagon'];
+  } catch (error) {
+    console.error('Failed to fetch styles:', error);
+    return [];
+  }
+}
+
+async function getProductMaterials() {
+  try {
+    // TODO: Fetch from your CMS/database  
+    return ['Ceramic', 'Porcelain', 'Natural Stone', 'Marble', 'Travertine', 'Mosaic'];
+  } catch (error) {
+    console.error('Failed to fetch materials:', error);
+    return [];
+  }
+}
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-slate-50 to-stone-100 py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight">
+          Premium Tile Collection
+        </h1>
+        <p class="text-xl text-slate-600 mb-8 leading-relaxed">
+          Discover our extensive range of wall and floor tiles, carefully curated from leading manufacturers. 
+          From contemporary designs to timeless classics, find the perfect tiles for every space.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+          <div class="bg-white rounded-lg px-6 py-3 shadow-sm">
+            <span class="text-2xl font-bold text-emerald-600">50+</span>
+            <span class="text-slate-600 ml-2">Tile Styles</span>
+          </div>
+          <div class="bg-white rounded-lg px-6 py-3 shadow-sm">
+            <span class="text-2xl font-bold text-emerald-600">Free</span>
+            <span class="text-slate-600 ml-2">Samples</span>
+          </div>
+          <div class="bg-white rounded-lg px-6 py-3 shadow-sm">
+            <span class="text-2xl font-bold text-emerald-600">Next Day</span>
+            <span class="text-slate-600 ml-2">Delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Category Navigation -->
+  <section class="py-12 bg-white border-b">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-slate-800 mb-8">Shop by Category</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {categories.map(category => (
+          <a 
+            href={`/tiles/${category.toLowerCase()}`}
+            class="group bg-slate-50 hover:bg-emerald-50 rounded-lg p-6 text-center transition-all duration-200 hover:shadow-lg border border-slate-200 hover:border-emerald-200"
+          >
+            <div class="text-2xl mb-3">
+              {category === 'kitchen' ? '🍳' : 
+               category === 'bathroom' ? '🛁' : 
+               category === 'living' ? '🛋️' : 
+               category === 'outdoor' ? '🌿' : '🏠'}
+            </div>
+            <h3 class="font-semibold text-slate-700 group-hover:text-emerald-700 capitalize">
+              {category} Tiles
+            </h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Filters & Products -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Main Content -->
+        <main class="w-full">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-800">All Tiles</h2>
+            <p class="text-slate-600">Browse our complete collection of premium tiles</p>
+          </div>
+
+          <!-- Category Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {categories.map(category => (
+              <a href={`/tiles/${category}`} class="group">
+                <div class="bg-white rounded-lg border border-slate-200 hover:border-emerald-200 hover:shadow-lg transition-all duration-200 p-6">
+                  <div class="text-4xl mb-4">
+                    {category === 'kitchen' ? '🍳' : 
+                     category === 'bathroom' ? '🛁' : 
+                     category === 'living' ? '🛋️' : 
+                     category === 'outdoor' ? '🌿' : '🏠'}
+                  </div>
+                  <h3 class="text-xl font-bold text-slate-800 group-hover:text-emerald-700 capitalize mb-2">
+                    {category} Tiles
+                  </h3>
+                  <p class="text-slate-600 mb-4">
+                    Perfect tiles for your {category} space
+                  </p>
+                  <span class="text-emerald-600 group-hover:text-emerald-700 font-semibold">
+                    Browse Collection →
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Style Showcase -->
+  <section class="py-16 bg-slate-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-slate-800 mb-4">Popular Tile Styles</h2>
+        <p class="text-xl text-slate-600">Explore trending tile styles and materials</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+{styles.slice(0, 3).map((style, index) => (
+          <a href={`/tiles/${style.toLowerCase().replace(/\s+/g, '-')}`} class="group">
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div class="aspect-video bg-gradient-to-br from-slate-200 to-slate-300 relative overflow-hidden">
+                <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-all duration-300"></div>
+                <div class="absolute bottom-4 left-4 text-white">
+                  <h3 class="text-2xl font-bold capitalize">{style}</h3>
+                  <p class="text-slate-200">View Collection →</p>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Material Guide -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-slate-800 mb-4">Tile Materials Guide</h2>
+        <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+          Choose the right material for your project. Each material offers unique benefits and aesthetic appeal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+{materials.map((material, index) => {
+          const materialInfo = [
+            { icon: '🏺', desc: 'Versatile and affordable, perfect for walls and light-traffic floors' },
+            { icon: '💎', desc: 'Durable and water-resistant, ideal for high-traffic areas' },
+            { icon: '🪨', desc: 'Timeless elegance with unique natural patterns' },
+            { icon: '✨', desc: 'Luxurious and sophisticated, adds premium appeal' },
+            { icon: '🏛️', desc: 'Classic natural stone with distinctive texture' },
+            { icon: '🎨', desc: 'Artistic designs with endless pattern possibilities' }
+          ];
+          
+          const info = materialInfo[index] || { icon: '🔷', desc: 'High-quality tile material' };
+          
+          return (
+            <div class="bg-white rounded-lg p-6 border border-slate-200 hover:border-emerald-200 hover:shadow-lg transition-all duration-200">
+              <div class="text-3xl mb-4">{info.icon}</div>
+              <h3 class="text-xl font-bold text-slate-800 mb-2">{material}</h3>
+              <p class="text-slate-600 mb-4">{info.desc}</p>
+              <a href={`/tiles/${material.toLowerCase().replace(/\s+/g, '-')}`} 
+                 class="text-emerald-600 hover:text-emerald-700 font-semibold">
+                View {material} Tiles →
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-16 bg-emerald-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-slate-800 mb-4">Why Choose Tile Amore?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Quality Guaranteed</h3>
+          <p class="text-slate-600">Premium tiles from trusted manufacturers with quality assurance</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Expert Advice</h3>
+          <p class="text-slate-600">Professional guidance from our experienced tile specialists</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V4z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Free Samples</h3>
+          <p class="text-slate-600">Order up to 3 free samples to see and feel before you buy</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+              <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1V8a1 1 0 00-1-1h-3z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Fast Delivery</h3>
+          <p class="text-slate-600">Quick delivery options including next-day service available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 bg-slate-800">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl font-bold text-white mb-4">Ready to Transform Your Space?</h2>
+      <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+        Browse our complete collection or order free samples to get started on your tiling project today.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/samples" 
+           class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-8 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+          Order Free Samples
+        </a>
+        <a href="/contact" 
+           class="border border-white text-white bg-white/10 hover:bg-white hover:text-ink hover:border-white font-semibold h-12 px-8 py-3 rounded-lg transition-all duration-200 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
+          Speak to an Expert
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Simple functionality for demo
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log('Tiles page loaded');
+  });
+</script>

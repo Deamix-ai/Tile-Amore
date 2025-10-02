@@ -1,0 +1,176 @@
+{
+  "name": "Tile Amore - Premium Tiles & Ceramic Specialists",
+  "short_name": "Tile Amore",
+  "description": "Discover premium tiles from the world's leading brands. Transform your space with our curated collection of ceramic, porcelain, and natural stone tiles.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#3B82F6",
+  "background_color": "#FFFFFF",
+  "scope": "/",
+  "categories": ["shopping", "lifestyle", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop-home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "Tile Amore homepage showing featured tile collections"
+    },
+    {
+      "src": "/screenshots/mobile-tiles.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "platform": "narrow",
+      "label": "Browse tiles on mobile with advanced filtering"
+    },
+    {
+      "src": "/screenshots/desktop-product.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "Detailed tile product page with specifications and calculator"
+    },
+    {
+      "src": "/screenshots/mobile-calculator.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "platform": "narrow",
+      "label": "Tile quantity calculator for project planning"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Tiles",
+      "short_name": "Tiles",
+      "description": "Browse our complete tile collection",
+      "url": "/tiles",
+      "icons": [
+        {
+          "src": "/icons/shortcut-tiles.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tile Calculator",
+      "short_name": "Calculator",
+      "description": "Calculate how many tiles you need",
+      "url": "/calculator",
+      "icons": [
+        {
+          "src": "/icons/shortcut-calculator.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Request Samples",
+      "short_name": "Samples",
+      "description": "Order tile samples for your project",
+      "url": "/samples",
+      "icons": [
+        {
+          "src": "/icons/shortcut-samples.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My Wishlist",
+      "short_name": "Wishlist",
+      "description": "View your saved tiles",
+      "url": "/wishlist",
+      "icons": [
+        {
+          "src": "/icons/shortcut-wishlist.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "images",
+          "accept": ["image/*"]
+        }
+      ]
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+tile",
+      "url": "/tiles?id=%s"
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "capture_links": "existing-client-navigate"
+}

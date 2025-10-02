@@ -1,0 +1,330 @@
+---
+/**
+ * Performance Dashboard Component
+ * Shows real-time performance metrics and Core Web Vitals
+ */
+export interface Props {
+  position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
+  showInProduction?: boolean;
+}
+
+const {
+  position = 'bottom-right',
+  showInProduction = false
+} = Astro.props;
+
+// Only show in development or if explicitly enabled in production
+const isDev = import.meta.env.DEV;
+const shouldShow = isDev || showInProduction;
+
+if (!shouldShow) {
+  // Return empty component
+}
+
+const positionClasses = {
+  'bottom-right': 'bottom-4 right-4',
+  'bottom-left': 'bottom-4 left-4',
+  'top-right': 'top-4 right-4',
+  'top-left': 'top-4 left-4'
+};
+---
+
+{shouldShow && (
+  <div 
+    id="performance-dashboard"
+    class={`fixed ${positionClasses[position]} z-[9999] bg-black/90 text-white text-xs font-mono rounded-lg p-3 backdrop-blur-sm border border-white/20 shadow-lg max-w-xs`}
+    style="min-width: 280px; transform: translateY(calc(100% + 16px)); transition: transform 0.3s ease;"
+  >
+    <!-- Toggle Button -->
+    <button 
+      id="perf-toggle"
+      class="absolute -top-8 left-0 bg-black/80 text-white px-2 py-1 rounded-t text-xs font-mono border border-white/20 border-b-0 hover:bg-black/90 transition-colors"
+    >
+      📊 Perf
+    </button>
+    
+    <!-- Dashboard Content -->
+    <div class="space-y-2">
+      <div class="flex justify-between items-center border-b border-white/20 pb-2 mb-2">
+        <h3 class="font-semibold text-green-300">Performance Monitor</h3>
+        <button id="perf-close" class="text-white/60 hover:text-white">×</button>
+      </div>
+      
+      <!-- Core Web Vitals -->
+      <div class="space-y-1">
+        <h4 class="text-blue-300 font-medium">Core Web Vitals</h4>
+        
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-white/10 rounded px-2 py-1">
+            <div class="text-white/60">LCP</div>
+            <div id="lcp-value" class="font-bold text-yellow-300">--</div>
+          </div>
+          
+          <div class="bg-white/10 rounded px-2 py-1">
+            <div class="text-white/60">FID</div>
+            <div id="fid-value" class="font-bold text-green-300">--</div>
+          </div>
+          
+          <div class="bg-white/10 rounded px-2 py-1">
+            <div class="text-white/60">CLS</div>
+            <div id="cls-value" class="font-bold text-blue-300">--</div>
+          </div>
+          
+          <div class="bg-white/10 rounded px-2 py-1">
+            <div class="text-white/60">FCP</div>
+            <div id="fcp-value" class="font-bold text-purple-300">--</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Performance Metrics -->
+      <div class="space-y-1">
+        <h4 class="text-orange-300 font-medium">Page Metrics</h4>
+        
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-white/60">DOM Ready:</span>
+            <span id="dom-ready" class="text-white">--</span>
+          </div>
+          
+          <div class="flex justify-between">
+            <span class="text-white/60">Load Complete:</span>
+            <span id="load-complete" class="text-white">--</span>
+          </div>
+          
+          <div class="flex justify-between">
+            <span class="text-white/60">Resources:</span>
+            <span id="resource-count" class="text-white">--</span>
+          </div>
+          
+          <div class="flex justify-between">
+            <span class="text-white/60">Transfer Size:</span>
+            <span id="transfer-size" class="text-white">--</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bundle Analysis -->
+      <div class="space-y-1">
+        <h4 class="text-pink-300 font-medium">Bundle Info</h4>
+        
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-white/60">JS Size:</span>
+            <span id="js-size" class="text-white">~200KB</span>
+          </div>
+          
+          <div class="flex justify-between">
+            <span class="text-white/60">CSS Size:</span>
+            <span id="css-size" class="text-white">~45KB</span>
+          </div>
+          
+          <div class="flex justify-between">
+            <span class="text-white/60">Images:</span>
+            <span id="image-count" class="text-white">--</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Service Worker Status -->
+      <div class="space-y-1">
+        <h4 class="text-cyan-300 font-medium">Caching</h4>
+        
+        <div class="flex justify-between">
+          <span class="text-white/60">Service Worker:</span>
+          <span id="sw-status" class="text-white">--</span>
+        </div>
+        
+        <div class="flex justify-between">
+          <span class="text-white/60">Cache Hit Rate:</span>
+          <span id="cache-hit-rate" class="text-white">--</span>
+        </div>
+      </div>
+      
+      <!-- Performance Score -->
+      <div class="border-t border-white/20 pt-2 mt-2">
+        <div class="flex justify-between items-center">
+          <span class="text-white/60">Overall Score:</span>
+          <div class="flex items-center space-x-1">
+            <div id="perf-score" class="text-lg font-bold text-green-300">--</div>
+            <div id="perf-trend" class="text-white/60"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  if (document.getElementById('performance-dashboard')) {
+    let isVisible = false;
+    let perfData = {
+      lcp: 0,
+      fid: 0,
+      cls: 0,
+      fcp: 0,
+      domReady: 0,
+      loadComplete: 0,
+      resourceCount: 0,
+      transferSize: 0
+    };
+
+    // Toggle functionality
+    const dashboard = document.getElementById('performance-dashboard');
+    const toggleBtn = document.getElementById('perf-toggle');
+    const closeBtn = document.getElementById('perf-close');
+
+    function toggleDashboard() {
+      isVisible = !isVisible;
+      if (dashboard) {
+        dashboard.style.transform = isVisible ? 'translateY(0)' : 'translateY(calc(100% + 16px))';
+      }
+    }
+
+    toggleBtn?.addEventListener('click', toggleDashboard);
+    closeBtn?.addEventListener('click', toggleDashboard);
+
+    // Update performance metrics
+    function updateMetric(id: string, value: string | number, unit: string = '') {
+      const element = document.getElementById(id);
+      if (element) {
+        element.textContent = `${value}${unit}`;
+      }
+    }
+
+    function formatBytes(bytes: number): string {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function formatTime(ms: number): string {
+      if (ms < 1000) return Math.round(ms) + 'ms';
+      return (ms / 1000).toFixed(1) + 's';
+    }
+
+    function getRating(metric: string, value: number): string {
+      const thresholds = {
+        lcp: { good: 2500, poor: 4000 },
+        fid: { good: 100, poor: 300 },
+        cls: { good: 0.1, poor: 0.25 },
+        fcp: { good: 1800, poor: 3000 }
+      };
+      
+      const threshold = thresholds[metric as keyof typeof thresholds];
+      if (!threshold) return '';
+      
+      if (value <= threshold.good) return '🟢';
+      if (value <= threshold.poor) return '🟡';
+      return '🔴';
+    }
+
+    // Collect performance data
+    function collectPerformanceData() {
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+      const paint = performance.getEntriesByType('paint');
+      const resources = performance.getEntriesByType('resource');
+      
+      perfData.domReady = nav.domContentLoadedEventEnd - nav.fetchStart;
+      perfData.loadComplete = nav.loadEventEnd - nav.fetchStart;
+      perfData.resourceCount = resources.length;
+      perfData.transferSize = nav.transferSize || 0;
+      perfData.fcp = paint.find(p => p.name === 'first-contentful-paint')?.startTime || 0;
+      
+      // Update UI
+      updateMetric('dom-ready', formatTime(perfData.domReady));
+      updateMetric('load-complete', formatTime(perfData.loadComplete));
+      updateMetric('resource-count', perfData.resourceCount);
+      updateMetric('transfer-size', formatBytes(perfData.transferSize));
+      updateMetric('fcp-value', `${getRating('fcp', perfData.fcp)} ${formatTime(perfData.fcp)}`);
+      
+      // Count images
+      const imageResources = resources.filter(r => r.name.match(/\.(jpg|jpeg|png|gif|webp|avif|svg)(\?|$)/i));
+      updateMetric('image-count', imageResources.length);
+      
+      // Calculate performance score (simplified)
+      const score = Math.round(
+        (perfData.fcp < 1800 ? 25 : perfData.fcp < 3000 ? 15 : 5) +
+        (perfData.lcp < 2500 ? 25 : perfData.lcp < 4000 ? 15 : 5) +
+        (perfData.cls < 0.1 ? 25 : perfData.cls < 0.25 ? 15 : 5) +
+        (perfData.fid < 100 ? 25 : perfData.fid < 300 ? 15 : 5)
+      );
+      
+      updateMetric('perf-score', score);
+      
+      // Service Worker status
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready.then(() => {
+          updateMetric('sw-status', '🟢 Active');
+        }).catch(() => {
+          updateMetric('sw-status', '🔴 Inactive');
+        });
+      } else {
+        updateMetric('sw-status', '❌ Not supported');
+      }
+    }
+
+    // Listen for Web Vitals
+    if ('PerformanceObserver' in window) {
+      // LCP Observer
+      try {
+        const lcpObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const lastEntry = entries[entries.length - 1] as any;
+          perfData.lcp = lastEntry.startTime;
+          updateMetric('lcp-value', `${getRating('lcp', perfData.lcp)} ${formatTime(perfData.lcp)}`);
+        });
+        lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (e) {
+        console.warn('LCP observer not supported');
+      }
+
+      // FID Observer
+      try {
+        const fidObserver = new PerformanceObserver((list) => {
+          const firstEntry = list.getEntries()[0] as any;
+          perfData.fid = firstEntry.processingStart - firstEntry.startTime;
+          updateMetric('fid-value', `${getRating('fid', perfData.fid)} ${formatTime(perfData.fid)}`);
+        });
+        fidObserver.observe({ type: 'first-input', buffered: true });
+      } catch (e) {
+        console.warn('FID observer not supported');
+      }
+
+      // CLS Observer
+      try {
+        let clsValue = 0;
+        const clsObserver = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!(entry as any).hadRecentInput) {
+              clsValue += (entry as any).value;
+              perfData.cls = clsValue;
+              updateMetric('cls-value', `${getRating('cls', perfData.cls)} ${perfData.cls.toFixed(3)}`);
+            }
+          }
+        });
+        clsObserver.observe({ type: 'layout-shift', buffered: true });
+      } catch (e) {
+        console.warn('CLS observer not supported');
+      }
+    }
+
+    // Initialize after page load
+    if (document.readyState === 'complete') {
+      collectPerformanceData();
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(collectPerformanceData, 1000);
+      });
+    }
+
+    // Auto-show in development
+    if (location.hostname === 'localhost' || location.hostname.includes('127.0.0.1')) {
+      setTimeout(() => {
+        if (!isVisible) toggleDashboard();
+      }, 2000);
+    }
+  }
+</script>

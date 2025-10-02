@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComparisonTable from '../components/comparison/ComparisonTable.tsx';
+---
+
+<BaseLayout 
+  title="Compare Tiles | Tile Amore"
+  description="Compare different tiles side by side to make the perfect choice for your space. View specifications, pricing, and features."
+>
+  <main class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Compare Tiles</h1>
+        <p class="text-gray-600">Compare different tiles side by side to find the perfect match for your project.</p>
+      </div>
+      
+      <ComparisonTable client:load />
+    </div>
+  </main>
+</BaseLayout>

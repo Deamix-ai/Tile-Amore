@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Returns & Refunds';
+const description = 'Easy returns and refunds policy. Learn about our 30-day return policy and how to return or exchange your tile orders.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container mx-auto px-4 py-12">
+    <div class="max-w-4xl mx-auto">
+      <header class="mb-12 text-center">
+        <h1 class="text-4xl font-serif text-text mb-4">Returns & Refunds</h1>
+        <p class="text-xl text-text-secondary">
+          30-day hassle-free returns policy
+        </p>
+      </header>
+
+      <div class="prose prose-lg max-w-none">
+        <section class="mb-12">
+          <div class="bg-success/10 border border-success/20 p-6 rounded-lg">
+            <h2 class="text-2xl font-semibold text-success mb-4">Our Promise</h2>
+            <p class="text-text-secondary text-lg">
+              We want you to be completely satisfied with your purchase. If you're not happy with your tiles for any reason, 
+              you can return them within 30 days for a full refund or exchange.
+            </p>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Return Conditions</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-accent">✅ Eligible for Return</h3>
+              <ul class="space-y-2 text-text-secondary">
+                <li>• Tiles in original packaging</li>
+                <li>• Unused and undamaged</li>
+                <li>• Returned within 30 days</li>
+                <li>• Complete boxes/batches only</li>
+                <li>• Original purchase receipt</li>
+                <li>• Items over £50 in value</li>
+              </ul>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-error">❌ Not Eligible</h3>
+              <ul class="space-y-2 text-text-secondary">
+                <li>• Cut or modified tiles</li>
+                <li>• Damaged packaging</li>
+                <li>• Mixed batches</li>
+                <li>• Custom-ordered items</li>
+                <li>• Sale/clearance items</li>
+                <li>• Samples (already free)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">How to Return</h2>
+          
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">1</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Contact Us</h3>
+                <p class="text-text-secondary mb-2">
+                  Email us at <a href="mailto:returns@tileamore.co.uk" class="text-accent hover:text-accent-hover underline">returns@tileamore.co.uk</a> 
+                  or call <a href="tel:+442012345678" class="text-accent hover:text-accent-hover underline">020 1234 5678</a> with:
+                </p>
+                <ul class="list-disc list-inside text-text-secondary text-sm space-y-1">
+                  <li>Order number</li>
+                  <li>Items you wish to return</li>
+                  <li>Reason for return</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">2</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Get Return Authorization</h3>
+                <p class="text-text-secondary">
+                  We'll provide you with a Return Merchandise Authorization (RMA) number and return instructions. 
+                  This helps us process your return quickly.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">3</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Package Securely</h3>
+                <p class="text-text-secondary">
+                  Repack items in their original packaging where possible. Include your RMA number and 
+                  original invoice. Use adequate protection to prevent damage during transit.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">4</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Ship to Us</h3>
+                <p class="text-text-secondary">
+                  Send items to our returns warehouse (address provided with RMA). 
+                  We recommend using tracked delivery and keeping your receipt.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Return Costs</h2>
+          
+          <div class="space-y-6">
+            <div class="bg-surface p-6 rounded-lg border border-border">
+              <h3 class="text-xl font-semibold text-accent mb-4">Who Pays?</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-text mb-2">We Pay Return Costs:</h4>
+                  <ul class="space-y-1 text-text-secondary text-sm">
+                    <li>• Faulty or damaged items</li>
+                    <li>• Wrong items sent</li>
+                    <li>• Manufacturing defects</li>
+                    <li>• Orders over £500</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-text mb-2">Customer Pays:</h4>
+                  <ul class="space-y-1 text-text-secondary text-sm">
+                    <li>• Change of mind returns</li>
+                    <li>• Color/style preference</li>
+                    <li>• Incorrect measurements</li>
+                    <li>• Orders under £500</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-warning/10 border border-warning/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-warning mb-2">Return Shipping Costs</h3>
+              <p class="text-text-secondary text-sm">
+                Return shipping typically costs £15-45 depending on size and weight. 
+                We'll provide exact costs when you request your RMA.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Refund Process</h2>
+          
+          <div class="space-y-4">
+            <div class="bg-accent/10 border border-accent/20 p-6 rounded-lg">
+              <h3 class="text-lg font-semibold text-accent mb-4">Refund Timeline</h3>
+              <ul class="space-y-2 text-text-secondary">
+                <li><strong>Processing:</strong> 2-3 working days after we receive your return</li>
+                <li><strong>Bank Transfer:</strong> 3-5 working days after processing</li>
+                <li><strong>Credit Card:</strong> 3-7 working days after processing</li>
+                <li><strong>PayPal:</strong> 1-2 working days after processing</li>
+              </ul>
+            </div>
+
+            <p class="text-text-secondary">
+              Refunds will be issued to your original payment method. If this isn't possible, 
+              we'll contact you to arrange an alternative method.
+            </p>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Exchanges</h2>
+          
+          <div class="bg-surface p-6 rounded-lg border border-border">
+            <h3 class="text-lg font-semibold text-accent mb-4">Want to Exchange?</h3>
+            <p class="text-text-secondary mb-4">
+              We're happy to arrange exchanges for different colors, sizes, or styles. 
+              The exchange process works the same as returns, but we'll hold your refund 
+              and apply it to your new order.
+            </p>
+            
+            <div class="space-y-2 text-text-secondary">
+              <p><strong>Exchange Benefits:</strong></p>
+              <ul class="list-disc list-inside space-y-1 text-sm">
+                <li>No need to place a new order</li>
+                <li>Priority dispatch of replacement items</li>
+                <li>Only pay price difference if applicable</li>
+                <li>Free return shipping on exchanges over £200</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Special Circumstances</h2>
+          
+          <div class="space-y-6">
+            <div class="bg-error/10 border border-error/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-error mb-2">Damaged in Transit</h3>
+              <p class="text-text-secondary text-sm">
+                Report damage within 24 hours of delivery. Take photos and keep all packaging. 
+                We'll arrange immediate replacement or collection at no cost to you.
+              </p>
+            </div>
+
+            <div class="bg-warning/10 border border-warning/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-warning mb-2">Manufacturing Defects</h3>
+              <p class="text-text-secondary text-sm">
+                Manufacturing defects are covered beyond the 30-day return period. 
+                Contact us with photos and we'll work with you to resolve the issue.
+              </p>
+            </div>
+
+            <div class="bg-info/10 border border-info/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-info mb-2">Batch Differences</h3>
+              <p class="text-text-secondary text-sm">
+                Natural stone can vary between batches. If you're not satisfied with 
+                color or pattern variation, we'll help find a suitable alternative.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Consumer Rights</h2>
+          <p class="text-text-secondary mb-4">
+            Your consumer rights are protected under UK law. This returns policy is in addition to your statutory rights:
+          </p>
+          <ul class="list-disc list-inside text-text-secondary space-y-2">
+            <li><strong>Consumer Rights Act 2015:</strong> Right to reject faulty goods within 30 days</li>
+            <li><strong>Distance Selling Regulations:</strong> 14-day cooling-off period for online purchases</li>
+            <li><strong>Sale of Goods Act:</strong> Items must be as described, of satisfactory quality, and fit for purpose</li>
+          </ul>
+        </section>
+
+        <section class="bg-surface p-6 rounded-lg border border-border">
+          <h2 class="text-2xl font-semibold text-text mb-4">Questions About Returns?</h2>
+          <p class="text-text-secondary mb-6">
+            Our customer service team is here to help make returns as easy as possible:
+          </p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="text-center">
+              <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 3.26a2 2 0 001.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <p class="text-sm text-text-secondary">
+                <strong>Email</strong><br>
+                returns@tileamore.co.uk
+              </p>
+            </div>
+            
+            <div class="text-center">
+              <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </div>
+              <p class="text-sm text-text-secondary">
+                <strong>Phone</strong><br>
+                020 1234 5678
+              </p>
+            </div>
+            
+            <div class="text-center">
+              <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <p class="text-sm text-text-secondary">
+                <strong>Hours</strong><br>
+                Mon-Fri 9am-6pm
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a 
+              href="/contact" 
+              class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center"
+            >
+              Start a Return
+            </a>
+            <a 
+              href="mailto:returns@tileamore.co.uk" 
+              class="bg-surface border border-border text-text hover:bg-surface-secondary hover:border-accent font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center"
+            >
+              Email Returns Team
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

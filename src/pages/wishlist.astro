@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WishlistManager from '../components/wishlist/WishlistManager.tsx';
+import WishlistSharing from '../components/wishlist/WishlistSharing.tsx';
+---
+
+<BaseLayout 
+  title="My Wishlist - Tile Amore"
+  description="Your saved tile designs and favorites. Keep track of the tiles you love and easily add them to your cart when ready."
+>
+  <main class="min-h-screen bg-gray-50">
+    <!-- Page Header -->
+    <div class="bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">My Wishlist</h1>
+            <p class="mt-2 text-lg text-gray-600">Your saved tile designs and favorites</p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <WishlistSharing client:load />
+            <button 
+              id="exportWishlistBtn"
+              class="bg-gray-100 text-gray-700 hover:bg-gray-200 shadow-sm hover:shadow-md font-semibold h-10 px-4 py-2 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2"
+            >
+              Export List
+            </button>
+            <button 
+              id="addAllToCartBtn"
+              class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+            >
+              Add All to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <WishlistManager client:load />
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import { exportWishlist, moveWishlistToCart } from '../lib/wishlist';
+  import { trackEvent } from '../lib/analytics';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Export wishlist functionality
+    const exportBtn = document.getElementById('exportWishlistBtn');
+    exportBtn?.addEventListener('click', () => {
+      exportWishlist();
+      trackEvent({
+        event: 'export_wishlist',
+        category: 'Engagement',
+        action: 'export',
+        label: 'wishlist_export',
+      });
+    });
+
+    // Add all to cart functionality
+    const addAllBtn = document.getElementById('addAllToCartBtn');
+    addAllBtn?.addEventListener('click', () => {
+      moveWishlistToCart();
+      trackEvent({
+        event: 'add_all_to_cart',
+        category: 'E-commerce',
+        action: 'add_to_cart',
+        label: 'wishlist_bulk_add',
+      });
+    });
+  });
+</script>

@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Delivery Information';
+const description = 'Fast, reliable delivery across the UK. Learn about our delivery options, costs, and timescales for your tile orders.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container mx-auto px-4 py-12">
+    <div class="max-w-4xl mx-auto">
+      <header class="mb-12 text-center">
+        <h1 class="text-4xl font-serif text-text mb-4">Delivery Information</h1>
+        <p class="text-xl text-text-secondary">
+          Fast, reliable delivery across the UK
+        </p>
+      </header>
+
+      <div class="prose prose-lg max-w-none">
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Delivery Options</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-surface p-6 rounded-lg border border-border">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 0V6a2 2 0 012-2h4a2 2 0 012 2v1m-6 0h8m-8 0l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12m-8 0V9a2 2 0 012-2h4a2 2 0 012 2v2.93"></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-accent">Standard Delivery</h3>
+              </div>
+              <ul class="space-y-2 text-text-secondary">
+                <li><strong>Timeframe:</strong> 3-5 working days</li>
+                <li><strong>Cost:</strong> £9.95 per order</li>
+                <li><strong>Free:</strong> On orders over £150</li>
+                <li><strong>Coverage:</strong> Mainland UK</li>
+              </ul>
+            </div>
+
+            <div class="bg-surface p-6 rounded-lg border border-border">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-accent">Express Delivery</h3>
+              </div>
+              <ul class="space-y-2 text-text-secondary">
+                <li><strong>Timeframe:</strong> Next working day</li>
+                <li><strong>Cost:</strong> £19.95 per order</li>
+                <li><strong>Order by:</strong> 2pm for next day</li>
+                <li><strong>Coverage:</strong> Most UK postcodes</li>
+              </ul>
+            </div>
+
+            <div class="bg-surface p-6 rounded-lg border border-border">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-accent">Premium Delivery</h3>
+              </div>
+              <ul class="space-y-2 text-text-secondary">
+                <li><strong>Brands:</strong> Ca' Pietra, Mandarin Stone</li>
+                <li><strong>Cost:</strong> £25-45 per order</li>
+                <li><strong>Service:</strong> 2-man delivery team</li>
+                <li><strong>Includes:</strong> Room of choice delivery</li>
+              </ul>
+            </div>
+
+            <div class="bg-surface p-6 rounded-lg border border-border">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-accent">Sample Delivery</h3>
+              </div>
+              <ul class="space-y-2 text-text-secondary">
+                <li><strong>Timeframe:</strong> 1-2 working days</li>
+                <li><strong>Cost:</strong> FREE (up to 3 samples)</li>
+                <li><strong>Method:</strong> Royal Mail First Class</li>
+                <li><strong>Coverage:</strong> UK & Northern Ireland</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Delivery Process</h2>
+          
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">1</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Order Confirmation</h3>
+                <p class="text-text-secondary">You'll receive an email confirmation with your order details and expected delivery timeframe.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">2</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Dispatch Notification</h3>
+                <p class="text-text-secondary">We'll email you when your order is dispatched, including tracking information where available.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 mt-1 text-sm font-semibold">3</div>
+              <div>
+                <h3 class="text-lg font-semibold text-text mb-2">Delivery Day</h3>
+                <p class="text-text-secondary">Our delivery partner will contact you to arrange a convenient delivery time. Someone must be present to sign for the delivery.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Delivery Areas & Charges</h2>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse bg-surface rounded-lg overflow-hidden">
+              <thead class="bg-accent/10">
+                <tr>
+                  <th class="p-4 text-left font-semibold text-text">Area</th>
+                  <th class="p-4 text-left font-semibold text-text">Standard</th>
+                  <th class="p-4 text-left font-semibold text-text">Express</th>
+                  <th class="p-4 text-left font-semibold text-text">Premium</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4 text-text-secondary">Mainland UK</td>
+                  <td class="p-4 text-text-secondary">£9.95</td>
+                  <td class="p-4 text-text-secondary">£19.95</td>
+                  <td class="p-4 text-text-secondary">£25-45</td>
+                </tr>
+                <tr>
+                  <td class="p-4 text-text-secondary">Scottish Highlands</td>
+                  <td class="p-4 text-text-secondary">£19.95</td>
+                  <td class="p-4 text-text-secondary">£39.95</td>
+                  <td class="p-4 text-text-secondary">£65-85</td>
+                </tr>
+                <tr>
+                  <td class="p-4 text-text-secondary">Northern Ireland</td>
+                  <td class="p-4 text-text-secondary">£24.95</td>
+                  <td class="p-4 text-text-secondary">£49.95</td>
+                  <td class="p-4 text-text-secondary">£75-95</td>
+                </tr>
+                <tr>
+                  <td class="p-4 text-text-secondary">Isle of Wight, IoM</td>
+                  <td class="p-4 text-text-secondary">£29.95</td>
+                  <td class="p-4 text-text-secondary">Not available</td>
+                  <td class="p-4 text-text-secondary">Quote on request</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Important Information</h2>
+          
+          <div class="space-y-4">
+            <div class="bg-warning/10 border border-warning/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-warning mb-2">Heavy Items</h3>
+              <p class="text-text-secondary text-sm">
+                Natural stone and large format tiles may require additional delivery charges due to weight. 
+                We'll contact you before dispatch if additional costs apply.
+              </p>
+            </div>
+
+            <div class="bg-info/10 border border-info/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-info mb-2">Inspection on Delivery</h3>
+              <p class="text-text-secondary text-sm">
+                Please inspect your tiles upon delivery. Report any damage or shortages within 24 hours 
+                for the fastest resolution.
+              </p>
+            </div>
+
+            <div class="bg-accent/10 border border-accent/20 p-4 rounded-lg">
+              <h3 class="font-semibold text-accent mb-2">Storage Advice</h3>
+              <p class="text-text-secondary text-sm">
+                Store tiles in a dry, flat location away from direct sunlight. Keep packaging intact 
+                until ready to install to protect from damage.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold text-text mb-6">Delivery Partners</h2>
+          <p class="text-text-secondary mb-4">We work with trusted delivery partners to ensure your tiles arrive safely:</p>
+          <ul class="list-disc list-inside text-text-secondary space-y-2">
+            <li><strong>DPD:</strong> Standard and express parcels</li>
+            <li><strong>Pallet Networks:</strong> Large orders and palletised goods</li>
+            <li><strong>Specialist Couriers:</strong> Premium and fragile items</li>
+            <li><strong>Royal Mail:</strong> Samples and small items</li>
+          </ul>
+        </section>
+
+        <section class="bg-surface p-6 rounded-lg border border-border">
+          <h2 class="text-2xl font-semibold text-text mb-4">Need Help?</h2>
+          <p class="text-text-secondary mb-4">
+            Questions about delivery? Our customer service team is here to help:
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a 
+              href="/contact" 
+              class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center"
+            >
+              Contact Us
+            </a>
+            <a 
+              href="tel:+442012345678" 
+              class="bg-surface border border-border text-text hover:bg-surface-secondary hover:border-accent font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center"
+            >
+              Call: 020 1234 5678
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

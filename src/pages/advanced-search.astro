@@ -1,0 +1,408 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Import sample products data
+import sampleProducts from '../../data/sample-products.json';
+
+let searchTerm = '';
+
+if (Astro.url.searchParams.has('q')) {
+  searchTerm = Astro.url.searchParams.get('q') || '';
+}
+
+// Use the actual sample products data
+const searchResults = searchTerm 
+  ? sampleProducts.filter(product => 
+      product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.style.some(s => s.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      product.colour.some(c => c.toLowerCase().includes(searchTerm.toLowerCase()))
+    )
+  : sampleProducts;
+---
+
+<BaseLayout 
+  title={searchTerm ? `Search Results for "${searchTerm}"` : 'Advanced Search'}
+  description={searchTerm ? `Find ${searchTerm} tiles and more at Tile Amore` : 'Search our extensive collection of premium tiles with advanced filters'}
+>
+  <!-- Note: Advanced Search & Navigation System with Analytics -->
+
+  <!-- Advanced Search Interface -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Search Header with Advanced Search Component -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-text mb-6">
+        {searchTerm ? `Search Results for "${searchTerm}"` : 'Advanced Tile Search'}
+      </h1>
+      
+      <!-- Advanced Search Component Container -->
+      <div id="advanced-search-container" class="mb-6">
+        <!-- This will be populated by React component -->
+      </div>
+      
+      {searchResults.length > 0 && (
+        <p class="text-text-secondary">
+          Found {searchResults.length} result{searchResults.length !== 1 ? 's' : ''}
+          {searchTerm && ` for "${searchTerm}"`}
+        </p>
+      )}
+    </div>
+
+    <div class="lg:grid lg:grid-cols-4 lg:gap-8">
+      <!-- Advanced Faceted Navigation -->
+      <div class="lg:col-span-1">
+        <div id="faceted-navigation-container">
+          <!-- This will be populated by React component -->
+        </div>
+      </div>
+
+      <!-- Advanced Search Results -->
+      <div class="lg:col-span-3">
+        <div id="search-results-container">
+          <!-- This will be populated by React component -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Analytics Dashboard (for demo) -->
+    <div class="mt-12 pt-8 border-t border-gray-200">
+      <div id="search-analytics-container">
+        <!-- This will show search analytics for demo purposes -->
+      </div>
+    </div>
+  </div>
+
+  <!-- React Components Script -->
+  <script>
+    // Import statements need to be handled differently in Astro
+    // For now, we'll use a simpler approach
+    
+    document.addEventListener('DOMContentLoaded', async () => {
+      const products = JSON.parse('{JSON.stringify(sampleProducts)}');
+      const initialQuery = '{searchTerm}';
+      
+      // State management
+      let currentQuery = initialQuery;
+      let currentFilters = {};
+      let filteredProducts = products;
+
+      // Simple search implementation
+      const performSearch = (query, filters) => {
+        currentQuery = query;
+        currentFilters = filters;
+        
+        // Apply filters and search
+        filteredProducts = products.filter(product => {
+          // Text search
+          if (query) {
+            const searchMatch = 
+              product.title.toLowerCase().includes(query.toLowerCase()) ||
+              product.brand.toLowerCase().includes(query.toLowerCase()) ||
+              product.style.some(s => s.toLowerCase().includes(query.toLowerCase())) ||
+              product.colour.some(c => c.toLowerCase().includes(query.toLowerCase())) ||
+              product.material?.toLowerCase().includes(query.toLowerCase());
+            
+            if (!searchMatch) return false;
+          }
+
+          // Style filter
+          if (filters.style?.length && !filters.style.some(s => product.style.includes(s))) {
+            return false;
+          }
+
+          // Colour filter
+          if (filters.colour?.length && !filters.colour.some(c => product.colour.includes(c))) {
+            return false;
+          }
+
+          // Room filter
+          if (filters.room?.length && !filters.room.some(r => product.room.includes(r))) {
+            return false;
+          }
+
+          // Size filter
+          if (filters.size?.length && !filters.size.includes(product.size)) {
+            return false;
+          }
+
+          // Brand filter
+          if (filters.brand?.length && !filters.brand.includes(product.brand)) {
+            return false;
+          }
+
+          return true;
+        });
+
+        // Update URL
+        const url = new URL(window.location.href);
+        if (query) {
+          url.searchParams.set('q', query);
+        } else {
+          url.searchParams.delete('q');
+        }
+        
+        window.history.pushState({}, '', url.toString());
+
+        // Update results display
+        updateResultsDisplay();
+      };
+
+      // Create a simple search interface
+      const createSearchInterface = () => {
+        const searchContainer = document.getElementById('advanced-search-container');
+        searchContainer.innerHTML = `
+          <div class="relative w-full max-w-2xl mx-auto">
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="search-input"
+                class="block w-full pl-10 pr-12 py-4 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent text-lg"
+                placeholder="Search tiles, brands, styles..."
+                value="${currentQuery}"
+              />
+              <button
+                id="search-button"
+                class="absolute inset-y-0 right-0 px-4 py-2 bg-accent text-white rounded-r-lg hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Add event listeners
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.getElementById('search-button');
+
+        const handleSearch = () => {
+          const query = searchInput.value.trim();
+          performSearch(query, currentFilters);
+        };
+
+        searchButton.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSearch();
+          }
+        });
+      };
+
+      // Create faceted navigation
+      const createFacetedNavigation = () => {
+        const navContainer = document.getElementById('faceted-navigation-container');
+        
+        // Get unique values for each facet
+        const styles = [...new Set(products.flatMap(p => p.style))];
+        const colours = [...new Set(products.flatMap(p => p.colour))];
+        const rooms = [...new Set(products.flatMap(p => p.room))];
+        const brands = [...new Set(products.map(p => p.brand))];
+        const sizes = [...new Set(products.map(p => p.size))];
+
+        navContainer.innerHTML = `
+          <div class="bg-white border border-gray-200 rounded-lg p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-lg font-semibold text-gray-900">Filter Results</h3>
+              <button id="clear-filters" class="text-sm text-accent hover:text-accent-hover font-medium">
+                Clear All
+              </button>
+            </div>
+
+            <!-- Style Filter -->
+            <div class="mb-6 pb-6 border-b border-gray-200">
+              <h4 class="font-medium text-gray-900 flex items-center mb-4">
+                <span class="mr-2">🎨</span>
+                Style
+              </h4>
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                ${styles.map(style => `
+                  <label class="flex items-center space-x-3 cursor-pointer hover:bg-gray-50 px-2 py-1 rounded">
+                    <input type="checkbox" name="style" value="${style}" class="h-4 w-4 text-accent focus:ring-accent border-gray-300 rounded">
+                    <span class="flex-1 text-sm text-gray-700">${style}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Colour Filter -->
+            <div class="mb-6 pb-6 border-b border-gray-200">
+              <h4 class="font-medium text-gray-900 flex items-center mb-4">
+                <span class="mr-2">🌈</span>
+                Colour
+              </h4>
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                ${colours.map(colour => `
+                  <label class="flex items-center space-x-3 cursor-pointer hover:bg-gray-50 px-2 py-1 rounded">
+                    <input type="checkbox" name="colour" value="${colour}" class="h-4 w-4 text-accent focus:ring-accent border-gray-300 rounded">
+                    <span class="flex-1 text-sm text-gray-700">${colour}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Room Filter -->
+            <div class="mb-6 pb-6 border-b border-gray-200">
+              <h4 class="font-medium text-gray-900 flex items-center mb-4">
+                <span class="mr-2">🏠</span>
+                Room
+              </h4>
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                ${rooms.map(room => `
+                  <label class="flex items-center space-x-3 cursor-pointer hover:bg-gray-50 px-2 py-1 rounded">
+                    <input type="checkbox" name="room" value="${room}" class="h-4 w-4 text-accent focus:ring-accent border-gray-300 rounded">
+                    <span class="flex-1 text-sm text-gray-700">${room}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Brand Filter -->
+            <div class="mb-6 pb-6 border-b border-gray-200">
+              <h4 class="font-medium text-gray-900 flex items-center mb-4">
+                <span class="mr-2">🏷️</span>
+                Brand
+              </h4>
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                ${brands.map(brand => `
+                  <label class="flex items-center space-x-3 cursor-pointer hover:bg-gray-50 px-2 py-1 rounded">
+                    <input type="checkbox" name="brand" value="${brand}" class="h-4 w-4 text-accent focus:ring-accent border-gray-300 rounded">
+                    <span class="flex-1 text-sm text-gray-700">${brand}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Add filter event listeners
+        const filterInputs = navContainer.querySelectorAll('input[type="checkbox"]');
+        filterInputs.forEach(input => {
+          input.addEventListener('change', () => {
+            const filters = {};
+            
+            ['style', 'colour', 'room', 'brand'].forEach(filterType => {
+              const checkedBoxes = navContainer.querySelectorAll(`input[name="${filterType}"]:checked`);
+              const values = Array.from(checkedBoxes).map(cb => cb.value);
+              if (values.length > 0) {
+                filters[filterType] = values;
+              }
+            });
+
+            performSearch(currentQuery, filters);
+          });
+        });
+
+        // Clear filters button
+        document.getElementById('clear-filters').addEventListener('click', () => {
+          filterInputs.forEach(input => input.checked = false);
+          performSearch(currentQuery, {});
+        });
+      };
+
+      // Update results display
+      const updateResultsDisplay = () => {
+        const resultsContainer = document.getElementById('search-results-container');
+        
+        if (filteredProducts.length === 0) {
+          resultsContainer.innerHTML = `
+            <div class="text-center py-12">
+              <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.264-5.354-3.146A7.98 7.98 0 015 9.5c0-4.418 3.582-8 8-8s8 3.582 8 8a7.98 7.98 0 01-1.646 2.354z" />
+              </svg>
+              <h3 class="mt-2 text-sm font-medium text-gray-900">No products found</h3>
+              <p class="mt-1 text-sm text-gray-500">
+                Try adjusting your search or filter criteria
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        resultsContainer.innerHTML = `
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+            <div>
+              <h2 class="text-xl font-semibold text-gray-900">
+                ${currentQuery ? `Results for "${currentQuery}"` : 'All Products'}
+              </h2>
+              <p class="text-sm text-gray-600 mt-1">
+                ${filteredProducts.length} ${filteredProducts.length === 1 ? 'product' : 'products'} found
+              </p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${filteredProducts.map(product => `
+              <div class="group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
+                   onclick="window.location.href='/tiles/${product.handle}'">
+                <div class="aspect-w-3 aspect-h-2">
+                  <img
+                    src="${product.images[0]?.url || '/images/placeholder-tile.jpg'}"
+                    alt="${product.images[0]?.alt || product.title}"
+                    class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div class="p-4">
+                  <h3 class="font-medium text-gray-900 group-hover:text-accent text-lg mb-2">
+                    ${product.title}
+                  </h3>
+                  <p class="text-sm text-gray-600 mb-2">
+                    ${product.brand} • ${product.style.slice(0, 2).join(', ')}
+                  </p>
+                  <div class="flex items-center justify-between mt-4">
+                    <div>
+                      <div class="text-lg font-semibold text-gray-900">
+                        £${product.pricePerM2GBP.toFixed(2)}/m²
+                      </div>
+                      ${product.pricePerBoxGBP ? `
+                        <div class="text-sm text-gray-500">
+                          £${product.pricePerBoxGBP.toFixed(2)}/box
+                        </div>
+                      ` : ''}
+                    </div>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      product.stockStatus === 'in_stock'
+                        ? 'bg-green-100 text-green-800'
+                        : product.stockStatus === 'backorder'
+                        ? 'bg-yellow-100 text-yellow-800'
+                        : 'bg-red-100 text-red-800'
+                    }">
+                      ${product.stockStatus === 'in_stock' ? 'In Stock' : 
+                       product.stockStatus === 'backorder' ? 'Backorder' : 'Discontinued'}
+                    </span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap gap-1">
+                    ${product.room.slice(0, 3).map(room => `
+                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                        ${room}
+                      </span>
+                    `).join('')}
+                    ${product.room.length > 3 ? `
+                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                        +${product.room.length - 3} more
+                      </span>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      };
+
+      // Initialize the interface
+      createSearchInterface();
+      createFacetedNavigation();
+      updateResultsDisplay();
+
+      // Initialize with current query if any
+      if (initialQuery) {
+        performSearch(initialQuery, {});
+      }
+    });
+  </script>
+</BaseLayout>

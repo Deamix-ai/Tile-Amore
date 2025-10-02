@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "author": "Sarah Mitchell",
+    "rating": 5,
+    "title": "Exceptional Quality Service",
+    "content": "Absolutely thrilled with our Carrara marble tiles. The quality is outstanding and the customer service was exceptional throughout the entire process. Highly recommend for anyone looking for premium tiles.",
+    "date": "2024-02-15",
+    "verified": true
+  },
+  {
+    "id": "2",
+    "productHandle": "carrara-marble-600x1200",
+    "author": "James Thompson",
+    "rating": 5,
+    "title": "Perfect for our bathroom renovation",
+    "content": "These Carrara marble tiles transformed our bathroom completely. The 600x1200 format is perfect for creating a luxurious spa-like feel. Installation was straightforward and the finish is beautiful.",
+    "date": "2024-01-28",
+    "verified": true
+  },
+  {
+    "id": "3",
+    "productHandle": "travertine-classic-400x600",
+    "author": "Emily Chen",
+    "rating": 4,
+    "title": "Beautiful natural stone",
+    "content": "Love the natural variation in these travertine tiles. They've given our kitchen a warm, Mediterranean feel. Only minor issue was a couple of tiles had small chips, but customer service quickly resolved this.",
+    "date": "2024-01-20",
+    "verified": true
+  },
+  {
+    "id": "4",
+    "author": "Michael Roberts",
+    "rating": 5,
+    "title": "Fast delivery and excellent packaging",
+    "content": "Ordered samples first, then placed a full order. Delivery was faster than expected and every tile arrived in perfect condition. The packaging was excellent - clearly a company that cares about their products.",
+    "date": "2024-01-12",
+    "verified": true
+  },
+  {
+    "id": "5",
+    "productHandle": "concrete-grey-600x600",
+    "author": "Lisa Anderson",
+    "rating": 5,
+    "title": "Modern and stylish",
+    "content": "The Urban Concrete tiles are exactly what we wanted for our contemporary extension. The grey colour is perfect and the matt finish hides footprints well. Would definitely order from Tile Amore again.",
+    "date": "2024-01-05",
+    "verified": true
+  }
+]

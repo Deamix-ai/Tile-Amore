@@ -1,0 +1,539 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Tile Installation & Care Guides';
+const description = 'Expert guides for tile installation, care, and maintenance. Professional tips and techniques for perfect results.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container mx-auto px-4 py-12">
+    <header class="mb-16 text-center">
+      <h1 class="text-4xl md:text-5xl font-serif text-text mb-6">Installation & Care Guides</h1>
+      <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+        Professional guidance to help you achieve perfect results with your tile installation and keep them looking beautiful for years to come.
+      </p>
+    </header>
+
+    <!-- Quick Navigation -->
+    <section class="mb-16">
+      <div class="bg-surface rounded-lg border border-border p-6">
+        <h2 class="text-2xl font-semibold text-text mb-6 text-center">Quick Navigation</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <a href="#installation" class="text-center p-4 hover:bg-accent/5 rounded-lg transition-colors group">
+            <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-accent/20">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-text group-hover:text-accent">Installation</span>
+          </a>
+          
+          <a href="#care" class="text-center p-4 hover:bg-accent/5 rounded-lg transition-colors group">
+            <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-accent/20">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-text group-hover:text-accent">Care & Maintenance</span>
+          </a>
+          
+          <a href="#troubleshooting" class="text-center p-4 hover:bg-accent/5 rounded-lg transition-colors group">
+            <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-accent/20">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-text group-hover:text-accent">Troubleshooting</span>
+          </a>
+          
+          <a href="#tools" class="text-center p-4 hover:bg-accent/5 rounded-lg transition-colors group">
+            <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-2 group-hover:bg-accent/20">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-text group-hover:text-accent">Tools & Materials</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guides -->
+    <section id="installation" class="mb-20">
+      <h2 class="text-3xl font-serif text-text mb-8 text-center">Installation Guides</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <!-- Wall Tile Installation -->
+        <article class="bg-surface rounded-lg border border-border overflow-hidden">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-text">Wall Tile Installation</h3>
+            </div>
+            
+            <p class="text-text-secondary mb-6">
+              Step-by-step guide for installing ceramic and porcelain tiles on walls, including bathrooms and kitchens.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Duration: 2-4 hours per m²
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Difficulty: Intermediate
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Suitable for: Bathrooms, Kitchens, Splashbacks
+              </div>
+            </div>
+
+            <div class="border-t border-border pt-4">
+              <h4 class="font-semibold text-text mb-3">Key Steps:</h4>
+              <ol class="text-sm text-text-secondary space-y-1 list-decimal list-inside">
+                <li>Surface preparation and planning</li>
+                <li>Marking guidelines and starting point</li>
+                <li>Applying adhesive with notched trowel</li>
+                <li>Installing tiles with spacers</li>
+                <li>Grouting and finishing</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- Floor Tile Installation -->
+        <article class="bg-surface rounded-lg border border-border overflow-hidden">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-text">Floor Tile Installation</h3>
+            </div>
+            
+            <p class="text-text-secondary mb-6">
+              Complete guide for installing floor tiles including preparation, leveling, and ensuring proper drainage.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Duration: 1-2 days per room
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Difficulty: Advanced
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Suitable for: Living rooms, Kitchens, Bathrooms
+              </div>
+            </div>
+
+            <div class="border-t border-border pt-4">
+              <h4 class="font-semibold text-text mb-3">Key Steps:</h4>
+              <ol class="text-sm text-text-secondary space-y-1 list-decimal list-inside">
+                <li>Floor preparation and leveling</li>
+                <li>Installing underfloor heating (if required)</li>
+                <li>Waterproofing (wet areas)</li>
+                <li>Setting out and dry laying</li>
+                <li>Adhesive application and tile installation</li>
+                <li>Grouting and sealing</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- Natural Stone Installation -->
+        <article class="bg-surface rounded-lg border border-border overflow-hidden">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-text">Natural Stone Installation</h3>
+            </div>
+            
+            <p class="text-text-secondary mb-6">
+              Specialized techniques for installing marble, travertine, limestone, and other natural stone tiles.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Duration: 3-5 hours per m²
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Difficulty: Expert
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Suitable for: Luxury bathrooms, Feature walls, Floors
+              </div>
+            </div>
+
+            <div class="border-t border-border pt-4">
+              <h4 class="font-semibold text-text mb-3">Special Considerations:</h4>
+              <ul class="text-sm text-text-secondary space-y-1 list-disc list-inside">
+                <li>Pre-sealing porous stones</li>
+                <li>Using white adhesive for light stones</li>
+                <li>Careful handling to prevent chipping</li>
+                <li>Lippage control systems</li>
+                <li>Appropriate grout selection</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mosaic Installation -->
+        <article class="bg-surface rounded-lg border border-border overflow-hidden">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-text">Mosaic Tile Installation</h3>
+            </div>
+            
+            <p class="text-text-secondary mb-6">
+              Detailed guide for installing mosaic tiles including glass, stone, and ceramic mosaics on mesh backing.
+            </p>
+            
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Duration: 4-6 hours per m²
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Difficulty: Intermediate-Advanced
+              </div>
+              <div class="flex items-center text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Suitable for: Bathrooms, Pool areas, Feature walls
+              </div>
+            </div>
+
+            <div class="border-t border-border pt-4">
+              <h4 class="font-semibold text-text mb-3">Mosaic-Specific Tips:</h4>
+              <ul class="text-sm text-text-secondary space-y-1 list-disc list-inside">
+                <li>Cutting sheets with sharp knife</li>
+                <li>Working in small sections</li>
+                <li>Ensuring consistent grout lines</li>
+                <li>Careful grouting technique</li>
+                <li>Thorough cleaning process</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Care & Maintenance -->
+    <section id="care" class="mb-20">
+      <h2 class="text-3xl font-serif text-text mb-8 text-center">Care & Maintenance</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <article class="bg-surface rounded-lg border border-border p-6">
+          <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-text mb-4">Daily Cleaning</h3>
+          <ul class="space-y-2 text-text-secondary text-sm">
+            <li>• Sweep or vacuum regularly to remove grit</li>
+            <li>• Wipe spills immediately to prevent staining</li>
+            <li>• Use pH-neutral cleaners for daily cleaning</li>
+            <li>• Dry mop after wet cleaning to prevent streaks</li>
+            <li>• Use microfiber cloths for best results</li>
+          </ul>
+        </article>
+
+        <article class="bg-surface rounded-lg border border-border p-6">
+          <div class="w-12 h-12 bg-info/10 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-info" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-text mb-4">Deep Cleaning</h3>
+          <ul class="space-y-2 text-text-secondary text-sm">
+            <li>• Deep clean monthly with appropriate products</li>
+            <li>• Use grout cleaners for stained grout lines</li>
+            <li>• Steam cleaning for deep sanitization</li>
+            <li>• Professional cleaning annually for natural stone</li>
+            <li>• Re-seal natural stone as recommended</li>
+          </ul>
+        </article>
+
+        <article class="bg-surface rounded-lg border border-border p-6">
+          <div class="w-12 h-12 bg-warning/10 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.996-.833-2.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-text mb-4">What to Avoid</h3>
+          <ul class="space-y-2 text-text-secondary text-sm">
+            <li>• Acidic cleaners on natural stone</li>
+            <li>• Abrasive cleaning pads or brushes</li>
+            <li>• Bleach-based cleaners on colored grout</li>
+            <li>• Wax-based products on ceramic tiles</li>
+            <li>• Allowing standing water on grout lines</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tools & Materials -->
+    <section id="tools" class="mb-20">
+      <h2 class="text-3xl font-serif text-text mb-8 text-center">Essential Tools & Materials</h2>
+      
+      <div class="bg-surface rounded-lg border border-border p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-xl font-semibold text-accent mb-4">Installation Tools</h3>
+            <div class="space-y-3">
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Tile Cutter/Wet Saw</p>
+                  <p class="text-sm text-text-secondary">For accurate straight cuts</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Notched Trowel</p>
+                  <p class="text-sm text-text-secondary">Size depends on tile size</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Spirit Level</p>
+                  <p class="text-sm text-text-secondary">2ft and 4ft levels recommended</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Tile Spacers</p>
+                  <p class="text-sm text-text-secondary">Various sizes for consistent gaps</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Rubber Mallet</p>
+                  <p class="text-sm text-text-secondary">For setting tiles without damage</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold text-accent mb-4">Materials</h3>
+            <div class="space-y-3">
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Tile Adhesive</p>
+                  <p class="text-sm text-text-secondary">Type depends on tile and substrate</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Grout</p>
+                  <p class="text-sm text-text-secondary">Sanded or unsanded based on joint width</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Primer/Sealer</p>
+                  <p class="text-sm text-text-secondary">For surface preparation</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Waterproof Membrane</p>
+                  <p class="text-sm text-text-secondary">Essential for wet areas</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <div>
+                  <p class="font-medium text-text">Edge Trim</p>
+                  <p class="text-sm text-text-secondary">Metal or plastic finishing profiles</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section id="troubleshooting" class="mb-16">
+      <h2 class="text-3xl font-serif text-text mb-8 text-center">Common Issues & Solutions</h2>
+      
+      <div class="space-y-6">
+        <details class="bg-surface rounded-lg border border-border">
+          <summary class="p-6 cursor-pointer font-semibold text-text hover:text-accent transition-colors">
+            Tiles are cracking or coming loose
+          </summary>
+          <div class="px-6 pb-6 border-t border-border">
+            <div class="pt-4 space-y-3 text-text-secondary">
+              <p><strong>Possible Causes:</strong> Inadequate substrate, wrong adhesive type, thermal expansion, structural movement</p>
+              <p><strong>Solutions:</strong></p>
+              <ul class="list-disc list-inside space-y-1 text-sm">
+                <li>Check substrate is solid and level</li>
+                <li>Use flexible adhesive for areas prone to movement</li>
+                <li>Install expansion joints in large areas</li>
+                <li>Consider professional assessment for structural issues</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="bg-surface rounded-lg border border-border">
+          <summary class="p-6 cursor-pointer font-semibold text-text hover:text-accent transition-colors">
+            Grout is discolored or stained
+          </summary>
+          <div class="px-6 pb-6 border-t border-border">
+            <div class="pt-4 space-y-3 text-text-secondary">
+              <p><strong>Possible Causes:</strong> Poor cleaning, inadequate sealing, water penetration, efflorescence</p>
+              <p><strong>Solutions:</strong></p>
+              <ul class="list-disc list-inside space-y-1 text-sm">
+                <li>Deep clean with appropriate grout cleaner</li>
+                <li>Apply grout sealer after cleaning</li>
+                <li>Improve ventilation in wet areas</li>
+                <li>Consider re-grouting if severely damaged</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="bg-surface rounded-lg border border-border">
+          <summary class="p-6 cursor-pointer font-semibold text-text hover:text-accent transition-colors">
+            Natural stone tiles appear dull or cloudy
+          </summary>
+          <div class="px-6 pb-6 border-t border-border">
+            <div class="pt-4 space-y-3 text-text-secondary">
+              <p><strong>Possible Causes:</strong> Soap residue buildup, wrong cleaning products, need for re-polishing</p>
+              <p><strong>Solutions:</strong></p>
+              <ul class="list-disc list-inside space-y-1 text-sm">
+                <li>Use pH-neutral stone cleaners only</li>
+                <li>Remove soap buildup with specialized products</li>
+                <li>Professional polishing for marble and granite</li>
+                <li>Regular sealing schedule</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="bg-surface rounded-lg border border-border">
+          <summary class="p-6 cursor-pointer font-semibold text-text hover:text-accent transition-colors">
+            Lippage (uneven tile surface)
+          </summary>
+          <div class="px-6 pb-6 border-t border-border">
+            <div class="pt-4 space-y-3 text-text-secondary">
+              <p><strong>Possible Causes:</strong> Uneven substrate, tile warpage, inadequate leveling during installation</p>
+              <p><strong>Solutions:</strong></p>
+              <ul class="list-disc list-inside space-y-1 text-sm">
+                <li>Use self-leveling compound on floors</li>
+                <li>Employ lippage control systems during installation</li>
+                <li>Choose appropriate tile size for substrate condition</li>
+                <li>Professional grinding for severe cases</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Professional Help -->
+    <section class="bg-accent/5 rounded-lg border border-accent/20 p-8 text-center">
+      <h2 class="text-2xl font-serif text-text mb-4">Need Professional Help?</h2>
+      <p class="text-text-secondary mb-6 max-w-2xl mx-auto">
+        While our guides are comprehensive, some installations may require professional expertise. 
+        We can recommend qualified installers in your area.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="/contact"
+          class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Find an Installer
+        </a>
+        <a 
+          href="tel:+442012345678"
+          class="bg-surface border border-border text-text hover:bg-surface-secondary hover:border-accent font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Call for Advice
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  details[open] summary {
+    color: var(--color-accent);
+  }
+  
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+  
+  details summary::before {
+    content: '+';
+    font-weight: bold;
+    margin-right: 8px;
+    color: var(--color-accent);
+  }
+  
+  details[open] summary::before {
+    content: '−';
+  }
+</style>

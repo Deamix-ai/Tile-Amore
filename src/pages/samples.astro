@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import TrustBadges from '../components/trust/TrustBadges.astro';
+import { readFile } from 'fs/promises';
+import { join } from 'path';
+import type { TileProduct } from '../lib/types';
+
+// Load sample products
+let allProducts: TileProduct[] = [];
+try {
+  const samplePath = join(process.cwd(), 'data', 'sample-products.json');
+  const sampleData = await readFile(samplePath, 'utf-8');
+  allProducts = JSON.parse(sampleData);
+} catch (error) {
+  console.log('Sample products not found');
+}
+---
+
+<BaseLayout 
+  title="Tile Samples | Order Up to 3 Free Samples | Tile Amore"
+  description="Order up to 3 free tile samples and see the quality for yourself. Fast UK delivery on all samples. Perfect for matching colours and textures."
+  canonical="/samples"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-br from-accent/5 to-accent/10">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-serif text-text mb-6">
+        Order Free Tile Samples
+      </h1>
+      <p class="text-xl text-text-secondary max-w-2xl mx-auto mb-8">
+        See and feel the quality of our premium tiles before you buy. 
+        Order up to 3 samples for free and get them delivered within 2-3 working days.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="bg-background p-4 rounded-lg shadow-sm">
+          <div class="flex items-center justify-center mb-2">
+            <svg class="w-6 h-6 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span class="font-semibold">Up to 3 Free Samples</span>
+          </div>
+          <p class="text-sm text-text-secondary">No charge for your first 3 samples</p>
+        </div>
+        
+        <div class="bg-background p-4 rounded-lg shadow-sm">
+          <div class="flex items-center justify-center mb-2">
+            <svg class="w-6 h-6 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span class="font-semibold">Fast Delivery</span>
+          </div>
+          <p class="text-sm text-text-secondary">2-3 working days to your door</p>
+        </div>
+        
+        <div class="bg-background p-4 rounded-lg shadow-sm">
+          <div class="flex items-center justify-center mb-2">
+            <svg class="w-6 h-6 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span class="font-semibold">Love Guarantee</span>
+          </div>
+          <p class="text-sm text-text-secondary">Love it or return it, no questions asked</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Selection -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-text mb-4">
+          Choose Your Samples
+        </h2>
+        <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+          Browse our complete range and add samples to see which tiles are perfect for your project.
+        </p>
+      </div>
+
+      <!-- Sample Cart Summary -->
+      <div class="bg-accent/5 border border-accent/20 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold text-lg">Sample Cart</h3>
+            <p class="text-text-secondary" id="sample-count">0 of 3 free samples selected</p>
+          </div>
+          <button 
+            id="checkout-samples"
+            class="bg-accent hover:bg-accent-hover text-white px-6 py-3 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled
+          >
+            Checkout Samples
+          </button>
+        </div>
+        
+        <div id="selected-samples" class="mt-4 space-y-2 hidden">
+          <!-- Selected samples will appear here -->
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {allProducts.map((product) => (
+          <div class="relative">
+            <ProductCard 
+              product={product} 
+              showSample={true}
+              showCompare={true}
+            />
+            <button 
+              class="absolute top-4 right-4 border border-accent text-accent bg-background hover:bg-ink hover:text-white hover:border-ink font-semibold h-8 px-3 text-sm rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sample-btn z-10"
+              data-product-id={product.id}
+              data-product-title={product.title}
+              data-product-image={product.images[0]?.url || ''}
+            >
+              + Sample
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-16 bg-surface">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-text mb-4">
+          How It Works
+        </h2>
+        <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+          Getting your tile samples is quick and easy
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+            1
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Choose Your Samples</h3>
+          <p class="text-text-secondary">
+            Browse our range and select up to 3 samples. Each sample is approximately 10cm x 10cm, 
+            perfect for seeing the colour, texture, and quality.
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+            2
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Quick Checkout</h3>
+          <p class="text-text-secondary">
+            Provide your delivery address and we'll get your samples ready for dispatch. 
+            No payment required for your first 3 samples.
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+            3
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Fast Delivery</h3>
+          <p class="text-text-secondary">
+            Receive your samples within 2-3 working days via Royal Mail. 
+            Compare them at home and place your full order when ready.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-text mb-4">
+          Frequently Asked Questions
+        </h2>
+      </div>
+      
+      <div class="space-y-6">
+        <div class="bg-surface p-6 rounded-lg">
+          <h3 class="font-semibold text-lg mb-2">How many samples can I order?</h3>
+          <p class="text-text-secondary">
+            You can order up to 3 samples completely free. Additional samples are charged at £2.99 each, 
+            but this is refunded against your full order if you spend over £100.
+          </p>
+        </div>
+        
+        <div class="bg-surface p-6 rounded-lg">
+          <h3 class="font-semibold text-lg mb-2">How long do samples take to arrive?</h3>
+          <p class="text-text-secondary">
+            Most samples are dispatched within 24 hours and arrive within 2-3 working days via Royal Mail. 
+            We'll send you tracking information once your samples are on their way.
+          </p>
+        </div>
+        
+        <div class="bg-surface p-6 rounded-lg">
+          <h3 class="font-semibold text-lg mb-2">What size are the samples?</h3>
+          <p class="text-text-secondary">
+            Sample sizes vary by product but are typically 10cm x 10cm or equivalent. 
+            This gives you a good representation of the tile's colour, texture, and finish.
+          </p>
+        </div>
+        
+        <div class="bg-surface p-6 rounded-lg">
+          <h3 class="font-semibold text-lg mb-2">Can I return samples?</h3>
+          <p class="text-text-secondary">
+            Samples are yours to keep for reference. We don't require returns, but we do appreciate 
+            feedback on the sample service to help us improve.
+          </p>
+        </div>
+        
+        <div class="bg-surface p-6 rounded-lg">
+          <h3 class="font-semibold text-lg mb-2">Do you deliver samples internationally?</h3>
+          <p class="text-text-secondary">
+            Currently, we only offer free samples to UK addresses. International sample delivery 
+            is available for £9.99 to EU countries. Contact us for other international destinations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges -->
+  <TrustBadges />
+
+  <script>
+    // Simple sample cart functionality
+    let selectedSamples = new Set();
+    const maxSamples = 3;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const sampleBtns = document.querySelectorAll('.sample-btn');
+      const countElement = document.getElementById('sample-count');
+      const checkoutBtn = document.getElementById('checkout-samples');
+      const selectedContainer = document.getElementById('selected-samples');
+      
+      sampleBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const productId = this.dataset.productId;
+          const productTitle = this.dataset.productTitle;
+          const productImage = this.dataset.productImage;
+          
+          if (selectedSamples.has(productId)) {
+            // Remove sample
+            selectedSamples.delete(productId);
+            this.textContent = '+ Sample';
+            this.classList.remove('bg-accent', 'text-white');
+            this.classList.add('bg-white', 'text-accent');
+          } else if (selectedSamples.size < maxSamples) {
+            // Add sample
+            selectedSamples.add(productId);
+            this.textContent = '✓ Added';
+            this.classList.remove('bg-white', 'text-accent');
+            this.classList.add('bg-accent', 'text-white');
+          } else {
+            alert('You can only select up to 3 free samples');
+            return;
+          }
+          
+          // Update UI
+          updateSampleCart();
+        });
+      });
+      
+      function updateSampleCart() {
+        const count = selectedSamples.size;
+        countElement.textContent = `${count} of ${maxSamples} free samples selected`;
+        
+        if (count > 0) {
+          checkoutBtn.disabled = false;
+          selectedContainer.classList.remove('hidden');
+        } else {
+          checkoutBtn.disabled = true;
+          selectedContainer.classList.add('hidden');
+        }
+      }
+      
+      checkoutBtn.addEventListener('click', function() {
+        if (selectedSamples.size > 0) {
+          // In a real app, this would redirect to sample checkout
+          alert(`Proceeding to checkout with ${selectedSamples.size} samples`);
+        }
+      });
+    });
+  </script>
+</BaseLayout>

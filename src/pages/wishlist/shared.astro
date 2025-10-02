@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SharedWishlistViewer from '../../components/wishlist/SharedWishlistViewer.tsx';
+
+// Get product IDs from URL parameters
+const url = new URL(Astro.request.url);
+const productIds = url.searchParams.get('products') || '';
+---
+
+<BaseLayout 
+  title="Shared Wishlist | Tile Amore"
+  description="View a shared tile wishlist from Tile Amore. Discover beautiful tiles and create your own wishlist."
+>
+  <main class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+      <div class="mb-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Shared Wishlist</h1>
+        <p class="text-gray-600">Someone shared their tile wishlist with you</p>
+      </div>
+      
+      <SharedWishlistViewer productIds={productIds} client:load />
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import RoomCalculator from '../../../components/calculator/RoomCalculator.tsx';
+import MiniCart from '../../../components/cart/MiniCart.tsx';
+import CompareButton from '../../../components/ui/CompareButton.tsx';
+import type { TileProduct } from '../../../lib/types';
+import { getDeliveryRulesForBrand, formatDeliveryCost, isPremiumDeliveryBrand } from '../../../lib/delivery';
+
+// Dynamic route for individual product pages: /tiles/[style]/[slug]
+export async function getStaticPaths() {
+  // Load sample products
+  let products: any[] = [];
+  try {
+    const { readFile } = await import('fs/promises');
+    const { join } = await import('path');
+    const samplePath = join(process.cwd(), 'data', 'sample-products.json');
+    const sampleData = await readFile(samplePath, 'utf-8');
+    products = JSON.parse(sampleData);
+  } catch (error) {
+    console.error('Error loading sample products:', error);
+    return [];
+  }
+
+  // Generate static paths for all products
+  return products.map((product: any) => {
+    const style = product.style[0]?.toLowerCase().replace(/\s+/g, '-') || 'tile';
+    return {
+      params: { 
+        style, 
+        slug: product.handle 
+      },
+      props: { 
+        product 
+      }
+    };
+  });
+}
+
+const { product } = Astro.props;
+const breadcrumbs = ['Tiles', product.style[0], product.title];
+
+// Get delivery information for this product's brand
+const deliveryRules = getDeliveryRulesForBrand(product.brand);
+const isPremiumDelivery = isPremiumDeliveryBrand(product.brand);
+---
+
+<BaseLayout 
+  title={product.seo.title}
+  description={product.seo.description}
+  canonical={`/tiles/${product.style[0].toLowerCase()}/${product.handle}`}
+  type="product"
+>
+  <!-- Breadcrumbs -->
+  <nav class="bg-background border-b border-border">
+    <div class="container mx-auto px-4 py-3">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li><a href="/" class="text-text-secondary hover:text-text">Home</a></li>
+        {breadcrumbs.map((crumb, index) => (
+          <li class="flex items-center">
+            <svg class="w-4 h-4 mx-2 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+            {index < breadcrumbs.length - 1 && index < 2 ? (
+              <a href={index === 0 ? '/tiles' : `/tiles/${product.style[0].toLowerCase()}`} 
+                 class="text-text-secondary hover:text-text">{crumb}</a>
+            ) : (
+              <span class="text-text font-medium">{crumb}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Product Details -->
+  <section class="py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Product Images -->
+        <div>
+          <div class="aspect-square bg-surface rounded-lg mb-4 flex items-center justify-center">
+            <img 
+              src={product.imageUrl} 
+              alt={product.title}
+              class="w-full h-full object-cover rounded-lg"
+              loading="lazy"
+            />
+          </div>
+          
+          <div class="grid grid-cols-4 gap-2">
+            {(product.images as any[]).map((img: any, index: number) => {
+              const imageUrl = typeof img === 'string' ? img : img.url;
+              const imageAlt = typeof img === 'string' ? `${product.title} view ${index + 1}` : img.alt;
+              return (
+                <button class="aspect-square bg-surface rounded border-2 border-transparent hover:border-accent">
+                  <img src={imageUrl} alt={imageAlt} class="w-full h-full object-cover rounded" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div>
+          <h1 class="text-3xl md:text-4xl font-serif text-text mb-4">
+            {product.title}
+          </h1>
+          
+          <div class="flex items-center mb-6">
+            <span class="text-3xl font-bold text-text">
+              £{(product.priceFrom / 100).toFixed(2)}
+            </span>
+            <span class="text-text-secondary ml-2">per m²</span>
+          </div>
+
+          <!-- Delivery Information -->
+          <div class="mb-6 p-4 bg-surface-secondary rounded-lg border">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <svg class="w-5 h-5 mr-2 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                </svg>
+                <span class="font-medium">Delivery</span>
+                {product.brand && (
+                  <span class="ml-2 text-sm text-text-secondary">by {product.brand}</span>
+                )}
+              </div>
+              <div class="text-right">
+                <div class={`font-semibold ${isPremiumDelivery ? 'text-warning' : 'text-text'}`}>
+                  {formatDeliveryCost(deliveryRules.cost)}
+                </div>
+                <div class="text-sm text-text-secondary">
+                  Free over {formatDeliveryCost(deliveryRules.freeThreshold)}
+                </div>
+              </div>
+            </div>
+            {isPremiumDelivery && deliveryRules.note && (
+              <div class="mt-2 text-sm text-text-secondary border-t pt-2">
+                <div class="flex items-start">
+                  <svg class="w-4 h-4 mt-0.5 mr-2 text-info" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>{deliveryRules.note} - Higher threshold due to specialist handling requirements</span>
+                </div>
+              </div>
+            )}
+          </div>
+          
+          <div class="prose prose-slate max-w-none mb-8">
+            <p class="text-text-secondary leading-relaxed">
+              {product.description}
+            </p>
+          </div>
+
+          <!-- Product Specifications -->
+          <div class="bg-surface p-6 rounded-lg mb-8">
+            <h3 class="text-xl font-semibold mb-4">Specifications</h3>
+            <dl class="grid grid-cols-2 gap-4">
+              <div>
+                <dt class="text-sm text-text-secondary">Material</dt>
+                <dd class="font-medium">{product.material}</dd>
+              </div>
+              <div>
+                <dt class="text-sm text-text-secondary">Size</dt>
+                <dd class="font-medium">{product.size}</dd>
+              </div>
+              <div>
+                <dt class="text-sm text-text-secondary">Finish</dt>
+                <dd class="font-medium">{product.finish}</dd>
+              </div>
+              <div>
+                <dt class="text-sm text-text-secondary">Thickness</dt>
+                <dd class="font-medium">{product.thicknessMm}mm</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Add to Cart / Sample Actions -->
+          <div class="space-y-4">
+            <div class="flex gap-4">
+              <button class="flex-1 bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-6 py-3 text-lg rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                Add to Cart
+              </button>
+              <button class="border border-accent text-accent bg-background hover:bg-ink hover:text-white hover:border-ink font-semibold h-12 px-6 py-3 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                Order Sample
+              </button>
+            </div>
+            
+            <!-- Secondary Actions -->
+            <div class="flex gap-2 justify-center">
+              <CompareButton product={product} client:load />
+              <button class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200 bg-white text-gray-600 hover:bg-gray-50 border border-gray-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                Add to Wishlist
+              </button>
+            </div>
+            
+            <p class="text-sm text-text-secondary text-center">
+              Free delivery on orders over £150. Sample delivery £4.99.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room Calculator -->
+  <section class="py-16 bg-surface">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-serif text-text mb-4">
+            Calculate How Many Tiles You Need
+          </h2>
+          <p class="text-text-secondary">
+            Enter your room dimensions to get an accurate tile calculation with 10% wastage included.
+          </p>
+        </div>
+        
+        <!-- Simple room calculation placeholder -->
+        <div class="bg-accent bg-opacity-5 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-4">Calculate Your Requirements</h3>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">Room Length (m)</label>
+              <input type="number" class="w-full px-3 py-2 border border-border rounded-lg" placeholder="0.0" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Room Width (m)</label>
+              <input type="number" class="w-full px-3 py-2 border border-border rounded-lg" placeholder="0.0" />
+            </div>
+          </div>
+                    <button class="w-full bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-6 py-3 text-lg rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            Get Expert Advice
+          </button>
+          <p class="text-sm text-text-secondary mt-2">Includes 10% wastage allowance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="py-16 bg-background">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-serif text-text text-center mb-12">
+        You Might Also Like
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Placeholder for related products -->
+        <div class="col-span-full text-center py-8 text-text-secondary">
+          <p>Related products will be shown here based on style and material matching</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mini Cart Toggle -->
+  <div class="fixed bottom-4 right-4">
+    <button id="cart-toggle" class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md h-10 w-10 rounded-full p-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.1 5H17M7 13v6m0 0v4m0-4h8m0 0v4"></path>
+      </svg>
+      <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+    </button>
+  </div>
+</BaseLayout>

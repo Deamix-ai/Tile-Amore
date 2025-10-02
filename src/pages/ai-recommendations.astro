@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = "AI-Powered Tile Recommendations - Tile Amore";
+const description = "Experience our advanced AI recommendation system that learns from your browsing behavior to suggest the perfect tiles for your project.";
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Hero Section -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl font-bold text-gray-900 mb-6">
+        AI-Powered Tile Recommendations
+      </h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Our advanced recommendation engine analyzes your preferences, browsing history, and popular trends 
+        to suggest tiles that perfectly match your style and project needs.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <div class="text-3xl mb-4">🧠</div>
+        <h3 class="text-lg font-semibold mb-2">AI Style Analysis</h3>
+        <p class="text-gray-600 text-sm">
+          Machine learning algorithms analyze tile characteristics to find perfect style matches.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <div class="text-3xl mb-4">👁️</div>
+        <h3 class="text-lg font-semibold mb-2">Behavioral Tracking</h3>
+        <p class="text-gray-600 text-sm">
+          Personalized suggestions based on your viewing history and preferences.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <div class="text-3xl mb-4">👥</div>
+        <h3 class="text-lg font-semibold mb-2">Social Intelligence</h3>
+        <p class="text-gray-600 text-sm">
+          "Customers also bought" suggestions from real purchase patterns.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border">
+        <div class="text-3xl mb-4">🎯</div>
+        <h3 class="text-lg font-semibold mb-2">Context Aware</h3>
+        <p class="text-gray-600 text-sm">
+          Recommendations adapt to time of day, season, and device preferences.
+        </p>
+      </div>
+    </div>
+
+    <!-- Implementation Details -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 mb-16">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">How It Works</h2>
+      
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">Behavior Tracking</h3>
+            <p class="text-gray-700">
+              The system tracks product views, category preferences, search queries, and wishlist items 
+              to build a comprehensive user profile.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">AI Style Analysis</h3>
+            <p class="text-gray-700">
+              Advanced algorithms analyze tile properties (style, color, material, room) with weighted 
+              scoring based on user preferences and contextual factors.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">Smart Recommendations</h3>
+            <p class="text-gray-700">
+              Multiple recommendation engines work together: behavioral, style-based, complementary, 
+              and social to provide diverse, relevant suggestions.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2">Continuous Learning</h3>
+            <p class="text-gray-700">
+              The system continuously improves recommendations based on user interactions, 
+              seasonal trends, and time-of-day preferences.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Implementation -->
+    <div class="bg-white rounded-2xl border p-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Technical Implementation</h2>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">New Components Created</h3>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-center gap-2">
+              <span class="text-green-500">✓</span>
+              Enhanced AI Recommendation Engine
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-green-500">✓</span>
+              Behavior Tracking System
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-green-500">✓</span>
+              Multiple Recommendation Algorithms
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-green-500">✓</span>
+              Context-Aware Recommendations
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-green-500">✓</span>
+              Real-time Preference Learning
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">Key Features</h3>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-center gap-2">
+              <span class="text-blue-500">🎯</span>
+              AI-powered style similarity scoring
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blue-500">📊</span>
+              Behavioral pattern analysis
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blue-500">🤝</span>
+              "Customers also bought" simulation
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blue-500">⏰</span>
+              Time and seasonal adaptations
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blue-500">💾</span>
+              LocalStorage persistence
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 p-6 bg-gray-50 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-2">Files Created/Enhanced:</h4>
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+          <div>
+            <code class="bg-white px-2 py-1 rounded">src/lib/recommendations.ts</code> - Core AI engine
+          </div>
+          <div>
+            <code class="bg-white px-2 py-1 rounded">BehaviorTracker.tsx</code> - User tracking
+          </div>
+          <div>
+            <code class="bg-white px-2 py-1 rounded">EnhancedProductRecommendations.tsx</code> - UI component
+          </div>
+          <div>
+            <code class="bg-white px-2 py-1 rounded">Enhanced product pages</code> - Integration
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-16">
+      <a 
+        href="/tiles" 
+        class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors inline-flex items-center gap-2"
+      >
+        Experience AI Recommendations
+        <span>→</span>
+      </a>
+    </div>
+  </main>
+</BaseLayout>

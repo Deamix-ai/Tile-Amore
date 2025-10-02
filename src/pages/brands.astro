@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Premium Tile Brands';
+const description = 'Discover our curated collection of premium tile brands. From Italian marble specialists to contemporary porcelain innovators.';
+
+// Brand data - in a real app this would come from a CMS or database
+const brands = [
+  {
+    name: "Ca' Pietra",
+    slug: 'ca-pietra',
+    logo: '/brands/ca-pietra-logo.svg',
+    description: 'Artisan stone specialists crafting beautiful natural stone tiles with traditional techniques and contemporary design.',
+    specialties: ['Natural Stone', 'Marble', 'Travertine', 'Limestone'],
+    heritage: 'British heritage brand',
+    priceRange: 'Premium',
+    delivery: 'Premium 2-man delivery',
+    featured: true,
+    productCount: 89
+  },
+  {
+    name: 'London Ceramics',
+    slug: 'london-ceramics',
+    logo: '/brands/london-ceramics-logo.svg',
+    description: 'Contemporary ceramic tiles combining British design sensibility with cutting-edge manufacturing technology.',
+    specialties: ['Porcelain', 'Ceramic', 'Metro Tiles', 'Large Format'],
+    heritage: 'Est. 1987',
+    priceRange: 'Mid-Premium',
+    delivery: 'Standard delivery',
+    featured: true,
+    productCount: 156
+  },
+  {
+    name: 'Mandarin Stone',
+    slug: 'mandarin-stone',
+    logo: '/brands/mandarin-stone-logo.svg',
+    description: 'Luxury natural stone tiles sourced from quarries worldwide, offering exceptional quality and unique character.',
+    specialties: ['Natural Stone', 'Slate', 'Sandstone', 'Granite'],
+    heritage: 'Family-owned since 1994',
+    priceRange: 'Luxury', 
+    delivery: 'Premium 2-man delivery',
+    featured: true,
+    productCount: 67
+  },
+  {
+    name: 'Fired Earth',
+    slug: 'fired-earth',
+    logo: '/brands/fired-earth-logo.svg',
+    description: 'Distinctive handmade tiles with rich glazes and artisanal character, perfect for creating unique spaces.',
+    specialties: ['Handmade Tiles', 'Glazed Ceramics', 'Mosaic', 'Decorative'],
+    heritage: 'British craftsmanship',
+    priceRange: 'Premium',
+    delivery: 'Standard delivery',
+    featured: false,
+    productCount: 92
+  },
+  {
+    name: 'Original Style',
+    slug: 'original-style',
+    logo: '/brands/original-style-logo.svg', 
+    description: 'Victorian and Edwardian reproduction tiles, bringing period authenticity to modern homes.',
+    specialties: ['Victorian Tiles', 'Encaustic', 'Period Reproduction', 'Heritage'],
+    heritage: 'Heritage specialist',
+    priceRange: 'Mid-Premium',
+    delivery: 'Standard delivery',
+    featured: false,
+    productCount: 134
+  },
+  {
+    name: 'Walls and Floors',
+    slug: 'walls-and-floors',
+    logo: '/brands/walls-and-floors-logo.svg',
+    description: 'Contemporary tile collections offering excellent value without compromising on style or quality.',
+    specialties: ['Wood Effect', 'Stone Effect', 'Contemporary', 'Value'],
+    heritage: 'Modern British brand',
+    priceRange: 'Accessible',
+    delivery: 'Standard delivery',
+    featured: false,
+    productCount: 198
+  }
+];
+
+const featuredBrands = brands.filter(brand => brand.featured);
+const allBrands = brands.sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container mx-auto px-4 py-12">
+    <header class="mb-16 text-center">
+      <h1 class="text-4xl md:text-5xl font-serif text-text mb-6">Premium Tile Brands</h1>
+      <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+        We partner with the finest tile manufacturers and artisans to bring you exceptional quality, 
+        innovative design, and timeless craftsmanship.
+      </p>
+    </header>
+
+    <!-- Featured Brands -->
+    <section class="mb-20">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-text mb-4">Featured Partners</h2>
+        <p class="text-lg text-text-secondary">
+          Our premium brand partnerships offering the finest tiles and service
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        {featuredBrands.map((brand) => (
+          <article class="bg-surface rounded-lg border border-border overflow-hidden hover:shadow-lg transition-all duration-300 group">
+            <div class="p-8">
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-24 h-16 bg-accent/5 rounded-lg flex items-center justify-center">
+                  <div class="text-accent font-serif font-semibold text-lg">
+                    {brand.name.charAt(0)}
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-accent-hover bg-accent/10 px-3 py-1 rounded-full">
+                  {brand.priceRange}
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-serif font-semibold text-text mb-3 group-hover:text-accent transition-colors">
+                {brand.name}
+              </h3>
+              
+              <p class="text-text-secondary mb-6 leading-relaxed">
+                {brand.description}
+              </p>
+
+              <div class="space-y-4 mb-6">
+                <div>
+                  <h4 class="text-sm font-semibold text-text mb-2">Specialties</h4>
+                  <div class="flex flex-wrap gap-2">
+                    {brand.specialties.map((specialty) => (
+                      <span class="text-xs bg-surface-secondary text-text-secondary px-2 py-1 rounded">
+                        {specialty}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="flex justify-between text-sm text-text-secondary">
+                  <span><strong>Heritage:</strong> {brand.heritage}</span>
+                  <span><strong>Products:</strong> {brand.productCount}</span>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <a 
+                  href={`/tiles?brand=${brand.slug}`}
+                  class="flex-1 bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-10 px-4 py-2 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center"
+                >
+                  View Collection
+                </a>
+                <a 
+                  href={`/samples?brand=${brand.slug}`}
+                  class="border border-accent text-accent bg-background hover:bg-ink hover:text-white hover:border-ink font-semibold h-10 px-4 py-2 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 text-center"
+                >
+                  Samples
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- All Brands Directory -->
+    <section class="mb-16">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-text mb-4">All Brands</h2>
+        <p class="text-lg text-text-secondary">
+          Complete directory of our tile brand partners
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {allBrands.map((brand) => (
+          <article class="bg-surface rounded-lg border border-border p-6 hover:shadow-md transition-all duration-200 group">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center">
+                <div class="w-12 h-12 bg-accent/5 rounded-lg flex items-center justify-center mr-4">
+                  <div class="text-accent font-serif font-semibold">
+                    {brand.name.charAt(0)}
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold text-text group-hover:text-accent transition-colors">
+                    {brand.name}
+                  </h3>
+                  <p class="text-sm text-text-secondary">{brand.heritage}</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-accent-hover bg-accent/10 px-2 py-1 rounded">
+                {brand.priceRange}
+              </span>
+            </div>
+
+            <p class="text-text-secondary text-sm mb-4 line-clamp-2">
+              {brand.description}
+            </p>
+
+            <div class="flex flex-wrap gap-1 mb-4">
+              {brand.specialties.slice(0, 3).map((specialty) => (
+                <span class="text-xs bg-surface-secondary text-text-secondary px-2 py-1 rounded">
+                  {specialty}
+                </span>
+              ))}
+              {brand.specialties.length > 3 && (
+                <span class="text-xs text-text-muted">
+                  +{brand.specialties.length - 3} more
+                </span>
+              )}
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-text-secondary">
+                {brand.productCount} products
+              </span>
+              <div class="flex gap-2">
+                <a 
+                  href={`/tiles?brand=${brand.slug}`}
+                  class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-8 px-3 py-1 text-sm rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                >
+                  View
+                </a>
+                <a 
+                  href={`/samples?brand=${brand.slug}`}
+                  class="bg-surface border border-border text-text hover:bg-surface-secondary hover:border-accent font-semibold h-8 px-3 py-1 text-sm rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                >
+                  Samples
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Brand Benefits -->
+    <section class="mb-16">
+      <div class="bg-accent/5 rounded-lg border border-accent/20 p-8 text-center">
+        <h2 class="text-2xl font-serif text-text mb-6">Why Choose Our Brand Partners?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-text mb-2">Quality Assurance</h3>
+            <p class="text-text-secondary text-sm">
+              Rigorous quality standards and testing ensure every tile meets our exacting requirements.
+            </p>
+          </div>
+          
+          <div>
+            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-text mb-2">Fair Pricing</h3>
+            <p class="text-text-secondary text-sm">
+              Direct partnerships allow us to offer competitive prices without compromising on quality.
+            </p>
+          </div>
+          
+          <div>
+            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-text mb-2">Expert Support</h3>
+            <p class="text-text-secondary text-sm">
+              Technical expertise and installation guidance backed by manufacturer warranties.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-3xl font-serif text-text mb-4">Find Your Perfect Tiles</h2>
+        <p class="text-lg text-text-secondary mb-8">
+          Browse our complete collection or order samples to see the quality for yourself.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/tiles"
+            class="bg-accent text-white hover:bg-accent-hover shadow-sm hover:shadow-md font-semibold h-12 px-8 py-3 text-lg rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          >
+            Browse All Tiles
+          </a>
+          <a 
+            href="/samples"
+            class="border border-accent text-accent bg-background hover:bg-ink hover:text-white hover:border-ink font-semibold h-12 px-8 py-3 text-lg rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          >
+            Order Samples
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

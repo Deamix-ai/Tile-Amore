@@ -1,0 +1,23 @@
+# Redirects for old URLs and common patterns
+/shop              /tiles              301
+/products          /tiles              301
+/product/*         /tiles/:splat       301
+/category/*        /tiles/:splat       301
+
+# SEO-friendly redirects
+/white-metro-tiles    /tiles/metro/white-metro-tiles-75x150mm    301
+/marble-tiles         /tiles/marble                              301
+/bathroom-tiles       /tiles/bathroom                            301
+/kitchen-tiles        /tiles/kitchen                             301
+
+# Sample redirects
+/free-samples      /samples           301
+/tile-samples      /samples           301
+
+# Legal pages
+/cookie-policy     /privacy           301
+/gdpr             /privacy           301
+
+# Contact redirects
+/contact-us       /contact           301
+/support          /contact           301

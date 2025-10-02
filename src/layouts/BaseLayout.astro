@@ -1,0 +1,284 @@
+---
+import '../styles/global.css';
+import { generateSEOTags, generateOrganizationJsonLd, type SEOProps } from '../lib/seo';
+import { config } from '../lib/config';
+import PerformanceDashboard from '../components/PerformanceDashboard.astro';
+import ComparisonBar from '../components/ui/ComparisonBar.tsx';
+
+export interface Props extends SEOProps {
+  class?: string;
+  skipLinks?: Array<{ href: string; label: string }>;
+  showPerformanceMonitoring?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  image,
+  imageAlt,
+  noindex,
+  nofollow,
+  type = 'website',
+  class: className = '',
+  skipLinks = [{ href: '#main-content', label: 'Skip to main content' }],
+  showPerformanceMonitoring = true,
+} = Astro.props;
+
+const seoTags = generateSEOTags({
+  title,
+  description, 
+  canonical,
+  image,
+  imageAlt,
+  noindex,
+  nofollow,
+  type,
+});
+
+const organizationSchema = generateOrganizationJsonLd();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content={Astro.generator}>
+  
+  <!-- Preload critical fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Tenor+Sans&display=swap" rel="stylesheet">
+  
+  <!-- SEO Meta Tags -->
+  <Fragment set:html={seoTags} />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+  <!-- JSON-LD -->
+  <Fragment set:html={organizationSchema} />
+  
+  <!-- Analytics: Google Tag Manager -->
+  {import.meta.env.GA4_MEASUREMENT_ID && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.GA4_MEASUREMENT_ID}`}></script>
+      <script is:inline define:vars={{ GA4_MEASUREMENT_ID: import.meta.env.GA4_MEASUREMENT_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied'
+        });
+        gtag('config', GA4_MEASUREMENT_ID, {
+          'anonymize_ip': true,
+          'cookie_expires': 63072000
+        });
+      </script>
+    </>
+  )}
+  
+  <!-- Performance Hints -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//www.google-analytics.com">
+  <link rel="dns-prefetch" href="//imagedelivery.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://imagedelivery.net" crossorigin>
+  
+  <!-- HTTP/2 Server Push Hints -->
+  <link rel="prefetch" href="/tiles" as="document">
+  <link rel="prefetch" href="/samples" as="document">
+  
+  <!-- Performance Budget Meta -->
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  
+  <!-- Performance Monitoring -->
+  {showPerformanceMonitoring && (
+    <script type="module">
+      import { initPerformanceMonitoring } from '/src/lib/performance.ts';
+      initPerformanceMonitoring();
+    </script>
+  )}
+  
+  <!-- Service Worker Registration -->
+  <script is:inline>
+    // Register service worker for caching and offline functionality
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const registration = await navigator.serviceWorker.register('/sw.js', {
+            scope: '/'
+          });
+          
+          console.log('✅ Service Worker registered:', registration.scope);
+          
+          // Listen for updates
+          registration.addEventListener('updatefound', () => {
+            const newWorker = registration.installing;
+            if (newWorker) {
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  // New content is available, show update notification
+                  console.log('🔄 New content available! Please refresh.');
+                  
+                  // Optional: Show user notification
+                  if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification('Update Available', {
+                      body: 'New content is available. Refresh to update.',
+                      icon: '/icon-192x192.png'
+                    });
+                  }
+                }
+              });
+            }
+          });
+          
+        } catch (error) {
+          console.warn('Service Worker registration failed:', error);
+        }
+      });
+    }
+  </script>
+  
+  <!-- Resource Hints for Performance -->
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/_astro/client.js">
+  
+  <!-- Critical CSS inlining hint -->
+  <style>
+    /* Critical above-the-fold styles */
+    .skip-link {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateY(-100%);
+      background-color: var(--color-accent);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 0.375rem 0.375rem;
+      z-index: 50;
+      transition: transform 0.2s ease;
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class={`font-sans text-text bg-background antialiased ${className}`}>
+  <!-- Skip links for accessibility -->
+  {skipLinks.map(link => (
+    <a 
+      href={link.href} 
+      class="skip-link absolute top-0 left-0 -translate-y-full bg-accent text-white px-4 py-2 rounded-b-md focus:translate-y-0 z-50 transition-transform font-medium"
+    >
+      {link.label}
+    </a>
+  ))}
+  
+  <!-- Header -->
+  <header class="bg-surface border-b border-border sticky top-0 z-40">
+    <slot name="header">
+      <!-- Default header will be replaced by NavMega -->
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <a href="/" class="text-2xl font-serif font-semibold text-accent">
+            Tile Amore
+          </a>
+          <nav class="hidden md:flex space-x-6">
+            <a href="/tiles" class="hover:text-accent transition-colors">Tiles</a>
+            <a href="/brands" class="hover:text-accent transition-colors">Brands</a>
+            <a href="/guides" class="hover:text-accent transition-colors">Guides</a>
+            <a href="/samples" class="hover:text-accent transition-colors">Samples</a>
+          </nav>
+        </div>
+      </div>
+    </slot>
+  </header>
+  
+  <!-- Main Content -->
+  <main id="main-content" class="min-h-screen">
+    <slot />
+  </main>
+  
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-border mt-16">
+    <slot name="footer">
+      <div class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div class="md:col-span-1">
+            <h3 class="text-xl font-serif font-semibold text-accent mb-4">
+              Tile Amore
+            </h3>
+            <p class="text-text-secondary text-sm leading-relaxed">
+              Premium tiles and natural stone for discerning homeowners. 
+              Expert curation, exceptional quality, fast UK delivery.
+            </p>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-4">Products</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/tiles" class="text-text-secondary hover:text-accent transition-colors">All Tiles</a></li>
+              <li><a href="/tiles/marble" class="text-text-secondary hover:text-accent transition-colors">Marble</a></li>
+              <li><a href="/tiles/travertine" class="text-text-secondary hover:text-accent transition-colors">Travertine</a></li>
+              <li><a href="/tiles/porcelain" class="text-text-secondary hover:text-accent transition-colors">Porcelain</a></li>
+              <li><a href="/samples" class="text-text-secondary hover:text-accent transition-colors">Order Samples</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-4">Support</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/guides" class="text-text-secondary hover:text-accent transition-colors">Installation Guides</a></li>
+              <li><a href="/delivery" class="text-text-secondary hover:text-accent transition-colors">Delivery Info</a></li>
+              <li><a href="/returns" class="text-text-secondary hover:text-accent transition-colors">Returns</a></li>
+              <li><a href="/contact" class="text-text-secondary hover:text-accent transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-4">Legal</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/privacy" class="text-text-secondary hover:text-accent transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms" class="text-text-secondary hover:text-accent transition-colors">Terms & Conditions</a></li>
+              <li><a href="/cookies" class="text-text-secondary hover:text-accent transition-colors">Cookie Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-text-secondary text-sm">
+            © 2024 Tile Amore. All rights reserved.
+          </p>
+          
+          <div class="flex items-center space-x-4 mt-4 md:mt-0">
+            <!-- Payment icons -->
+            <div class="flex items-center space-x-2 text-xs text-text-muted">
+              <span>We accept:</span>
+              <div class="flex space-x-1">
+                <span class="px-2 py-1 bg-surface-secondary rounded text-xs">Visa</span>
+                <span class="px-2 py-1 bg-surface-secondary rounded text-xs">MC</span>
+                <span class="px-2 py-1 bg-surface-secondary rounded text-xs">PayPal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </slot>
+  </footer>
+  
+  <!-- Performance Dashboard (Development Only) -->
+  <PerformanceDashboard />
+  
+  <!-- Comparison Bar -->
+  <ComparisonBar client:load />
+  
+  <!-- Performance Monitoring & Analytics -->
+  <script is:inline>
+    // Track page visibility for performance metrics\n    let visibilityStart = Date.now();\n    let isVisible = !document.hidden;\n    \n    function trackVisibility() {\n      const now = Date.now();\n      const timeOnPage = now - visibilityStart;\n      \n      if (!isVisible && timeOnPage > 1000) { // Only track if page was visible for > 1s\n        // Send to analytics\n        if (typeof gtag !== 'undefined') {\n          gtag('event', 'page_visibility', {\n            event_category: 'engagement',\n            value: timeOnPage,\n            non_interaction: true\n          });\n        }\n      }\n      \n      isVisible = !document.hidden;\n      visibilityStart = now;\n    }\n    \n    document.addEventListener('visibilitychange', trackVisibility);\n    window.addEventListener('beforeunload', trackVisibility);\n    \n    // Track scroll depth\n    let maxScroll = 0;\n    function trackScrollDepth() {\n      const scrollPercent = Math.round(\n        (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100\n      );\n      \n      if (scrollPercent > maxScroll) {\n        maxScroll = scrollPercent;\n        \n        // Track milestone scroll depths\n        if ([25, 50, 75, 90].includes(scrollPercent)) {\n          if (typeof gtag !== 'undefined') {\n            gtag('event', 'scroll_depth', {\n              event_category: 'engagement',\n              value: scrollPercent,\n              non_interaction: true\n            });\n          }\n        }\n      }\n    }\n    \n    let scrollTimeout;\n    window.addEventListener('scroll', () => {\n      clearTimeout(scrollTimeout);\n      scrollTimeout = setTimeout(trackScrollDepth, 100);\n    }, { passive: true });\n    \n    // Track click events on key elements\n    document.addEventListener('click', (e) => {\n      const target = e.target;\n      \n      // Track CTA button clicks\n      if (target.matches('[data-track=\"cta\"], .btn-primary, .btn-accent')) {\n        const label = target.textContent?.trim() || target.getAttribute('aria-label') || 'Unknown';\n        if (typeof gtag !== 'undefined') {\n          gtag('event', 'cta_click', {\n            event_category: 'engagement',\n            event_label: label,\n            value: 1\n          });\n        }\n      }\n      \n      // Track product interactions\n      if (target.closest('[data-product-id]')) {\n        const productId = target.closest('[data-product-id]').getAttribute('data-product-id');\n        const action = target.matches('.add-to-cart') ? 'add_to_cart' : \n                      target.matches('.add-to-wishlist') ? 'add_to_wishlist' :\n                      target.matches('.quick-view') ? 'quick_view' : 'product_click';\n        \n        if (typeof gtag !== 'undefined') {\n          gtag('event', action, {\n            event_category: 'ecommerce',\n            event_label: productId,\n            value: 1\n          });\n        }\n      }\n    }, { passive: true });\n    \n    // Track form interactions\n    document.addEventListener('submit', (e) => {\n      const form = e.target;\n      if (form.tagName === 'FORM') {\n        const formName = form.getAttribute('name') || form.getAttribute('id') || 'unknown';\n        if (typeof gtag !== 'undefined') {\n          gtag('event', 'form_submit', {\n            event_category: 'engagement',\n            event_label: formName,\n            value: 1\n          });\n        }\n      }\n    });\n    \n    // Track 404 errors and network issues\n    window.addEventListener('error', (e) => {\n      if (typeof gtag !== 'undefined') {\n        gtag('event', 'javascript_error', {\n          event_category: 'errors',\n          event_label: e.message || 'Unknown error',\n          value: 1,\n          non_interaction: true\n        });\n      }\n    });\n    \n    // Track unhandled promise rejections\n    window.addEventListener('unhandledrejection', (e) => {\n      if (typeof gtag !== 'undefined') {\n        gtag('event', 'promise_rejection', {\n          event_category: 'errors',\n          event_label: e.reason?.message || 'Unhandled promise rejection',\n          value: 1,\n          non_interaction: true\n        });\n      }\n    });\n  </script>\n</body>\n</html>

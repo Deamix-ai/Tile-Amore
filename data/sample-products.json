@@ -1,0 +1,318 @@
+[
+  {
+    "id": "metro-white-classic",
+    "handle": "white-metro-tiles-75x150mm",
+    "title": "White Metro Tiles 75x150mm",
+    "brand": "London Ceramics",
+    "style": ["Metro", "Classic", "Subway"],
+    "colour": ["White", "Off-White"],
+    "room": ["Kitchen", "Bathroom"],
+    "size": "75x150mm",
+    "finish": "Gloss",
+    "material": "Ceramic",
+    "thicknessMm": 8,
+    "boxCoverageM2": 1.2,
+    "tilesPerBox": 48,
+    "pricePerM2GBP": 28.50,
+    "pricePerBoxGBP": 34.20,
+    "samplePriceGBP": 2.99,
+    "images": [
+      {
+        "url": "https://imagedelivery.net/demo/metro-white-1.jpg",
+        "alt": "White Metro Tiles 75x150mm - Kitchen Installation",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/metro-white-2.jpg",
+        "alt": "White Metro Tiles 75x150mm - Close-up Detail",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/metro-white-3.jpg",
+        "alt": "White Metro Tiles 75x150mm - Bathroom Application",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "seo": {
+      "title": "White Metro Tiles 75x150mm | Premium Ceramic | Tile Amore",
+      "description": "Shop our classic white metro tiles. Perfect for kitchen backsplashes and bathroom walls. Premium quality ceramic with gloss finish. Fast UK delivery."
+    },
+    "stockStatus": "in_stock",
+    "variants": [
+      {
+        "id": "metro-white-m2",
+        "title": "Per m²",
+        "sku": "LCE-WHT-MET-001"
+      }
+    ],
+    "breadcrumb": ["Tiles", "Metro", "White Metro Tiles"]
+  },
+  {
+    "id": "carrara-marble-600x300",
+    "handle": "carrara-marble-tiles-600x300mm",
+    "title": "Carrara Marble Tiles 600x300mm",
+    "brand": "Ca' Pietra",
+    "style": ["Natural Stone", "Luxury", "Traditional"],
+    "colour": ["White", "Grey", "Veined"],
+    "room": ["Bathroom", "Kitchen", "Living Room"],
+    "size": "600x300mm",
+    "finish": "Polished",
+    "material": "Marble",
+    "thicknessMm": 10,
+    "boxCoverageM2": 1.08,
+    "tilesPerBox": 6,
+    "pricePerM2GBP": 85.00,
+    "pricePerBoxGBP": 91.80,
+    "samplePriceGBP": 4.99,
+    "images": [
+      {
+        "url": "https://imagedelivery.net/demo/carrara-marble-1.jpg",
+        "alt": "Carrara Marble Tiles 600x300mm - Luxury Bathroom",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/carrara-marble-2.jpg",
+        "alt": "Carrara Marble Tiles 600x300mm - Natural Veining Detail",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/carrara-marble-3.jpg",
+        "alt": "Carrara Marble Tiles 600x300mm - Kitchen Application",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "seo": {
+      "title": "Carrara Marble Tiles 600x300mm | Italian Natural Stone | Tile Amore",
+      "description": "Authentic Italian Carrara marble tiles with natural grey veining. Premium quality natural stone perfect for luxury bathrooms and kitchens."
+    },
+    "stockStatus": "in_stock",
+    "variants": [
+      {
+        "id": "carrara-polished-m2",
+        "title": "Polished - Per m²",
+        "sku": "CAP-CAR-POL-001"
+      },
+      {
+        "id": "carrara-honed-m2", 
+        "title": "Honed - Per m²",
+        "sku": "CAP-CAR-HON-001"
+      }
+    ],
+    "breadcrumb": ["Tiles", "Natural Stone", "Carrara Marble Tiles"]
+  },
+  {
+    "id": "hex-charcoal-porcelain",
+    "handle": "charcoal-hexagon-porcelain-200mm",
+    "title": "Charcoal Hexagon Porcelain 200mm",
+    "brand": "Modern Ceramics",
+    "style": ["Hexagon", "Contemporary", "Geometric"],
+    "colour": ["Charcoal", "Dark Grey", "Black"],
+    "room": ["Kitchen", "Bathroom", "Commercial"],
+    "size": "200mm Hexagon",
+    "finish": "Matt",
+    "material": "Porcelain",
+    "thicknessMm": 9,
+    "boxCoverageM2": 0.86,
+    "tilesPerBox": 25,
+    "pricePerM2GBP": 42.00,
+    "pricePerBoxGBP": 36.12,
+    "samplePriceGBP": 3.49,
+    "images": [
+      {
+        "url": "https://imagedelivery.net/demo/hex-charcoal-1.jpg",
+        "alt": "Charcoal Hexagon Porcelain Tiles - Modern Kitchen",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/hex-charcoal-2.jpg",
+        "alt": "Charcoal Hexagon Porcelain Tiles - Geometric Pattern",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/hex-charcoal-pattern.jpg",
+        "alt": "Charcoal Hexagon Porcelain Tiles - Close-up Detail",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "seo": {
+      "title": "Charcoal Hexagon Porcelain Tiles 200mm | Modern Geometric | Tile Amore",
+      "description": "Contemporary charcoal hexagon porcelain tiles. Create stunning geometric patterns for modern kitchens and bathrooms. Durable and stylish."
+    },
+    "stockStatus": "in_stock",
+    "variants": [
+      {
+        "id": "hex-charcoal-m2",
+        "title": "Per m²",
+        "sku": "MOD-HEX-CHA-001"
+      }
+    ],
+    "breadcrumb": ["Tiles", "Hexagon", "Charcoal Hexagon Porcelain"]
+  },
+  {
+    "id": "wood-effect-oak",
+    "handle": "natural-oak-wood-effect-tiles-200x1200mm",
+    "title": "Natural Oak Wood Effect Tiles 200x1200mm",
+    "brand": "Nature Ceramics",
+    "style": ["Wood Effect", "Contemporary", "Plank"],
+    "colour": ["Natural Oak", "Brown", "Wood Grain"],
+    "room": ["Kitchen", "Bathroom", "Living Room", "Bedroom"],
+    "size": "200x1200mm",
+    "finish": "Matt",
+    "material": "Porcelain",
+    "thicknessMm": 10,
+    "boxCoverageM2": 1.44,
+    "tilesPerBox": 6,
+    "pricePerM2GBP": 38.00,
+    "pricePerBoxGBP": 54.72,
+    "samplePriceGBP": 3.99,
+    "images": [
+      {
+        "url": "https://imagedelivery.net/demo/wood-oak-1.jpg",
+        "alt": "Natural Oak Wood Effect Tiles - Living Room Installation",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/wood-oak-2.jpg",
+        "alt": "Natural Oak Wood Effect Tiles - Realistic Wood Grain Detail",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/wood-oak-room.jpg",
+        "alt": "Natural Oak Wood Effect Tiles - Modern Kitchen Application",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "seo": {
+      "title": "Natural Oak Wood Effect Tiles 200x1200mm | Waterproof Porcelain | Tile Amore",
+      "description": "Realistic oak wood effect porcelain tiles. Waterproof and durable alternative to real wood flooring. Perfect for any room."
+    },
+    "stockStatus": "in_stock",
+    "variants": [
+      {
+        "id": "wood-oak-m2",
+        "title": "Per m²",
+        "sku": "NAT-WOD-OAK-001"
+      }
+    ],
+    "breadcrumb": ["Tiles", "Wood Effect", "Natural Oak Wood Effect Tiles"]
+  },
+  {
+    "id": "travertine-cream",
+    "handle": "cream-travertine-tiles-600x400mm",
+    "title": "Cream Travertine Tiles 600x400mm",
+    "brand": "Ca' Pietra",
+    "style": ["Natural Stone", "Traditional", "Mediterranean"],
+    "colour": ["Cream", "Beige", "Natural"],
+    "room": ["Bathroom", "Kitchen", "Living Room", "Outdoor"],
+    "size": "600x400mm",
+    "finish": "Honed",
+    "material": "Travertine",
+    "thicknessMm": 12,
+    "boxCoverageM2": 0.96,
+    "tilesPerBox": 4,
+    "pricePerM2GBP": 55.00,
+    "pricePerBoxGBP": 52.80,
+    "samplePriceGBP": 4.49,
+    "images": [
+      {
+        "url": "https://imagedelivery.net/demo/travertine-cream-1.jpg",
+        "alt": "Cream Travertine Tiles 600x400mm - Mediterranean Bathroom",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/travertine-cream-2.jpg",
+        "alt": "Cream Travertine Tiles 600x400mm - Natural Texture Detail",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/travertine-cream-texture.jpg",
+        "alt": "Cream Travertine Tiles 600x400mm - Surface Texture Close-up",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "seo": {
+      "title": "Cream Travertine Tiles 600x400mm | Natural Limestone | Tile Amore",
+      "description": "Beautiful cream travertine tiles with natural texture. Premium limestone tiles perfect for creating Mediterranean-style interiors."
+    },
+    "stockStatus": "in_stock",
+    "variants": [
+      {
+        "id": "travertine-honed-m2",
+        "title": "Honed - Per m²",
+        "sku": "CAP-TRA-HON-001"
+      },
+      {
+        "id": "travertine-tumbled-m2",
+        "title": "Tumbled - Per m²",
+        "sku": "CAP-TRA-TUM-001"
+      }
+    ],
+    "breadcrumb": ["Tiles", "Natural Stone", "Cream Travertine Tiles"]
+  },
+  {
+    "id": "penny-round-mosaic",
+    "handle": "white-penny-round-mosaic-tiles",
+    "title": "White Penny Round Mosaic Tiles",
+    "brand": "Mosaic Masters",
+    "style": ["Mosaic", "Penny Round", "Vintage", "Classic"],
+    "colour": ["White", "Pure White"],
+    "room": ["Bathroom", "Kitchen"],
+    "size": "25mm Rounds on 300x300mm Sheet",
+    "finish": "Gloss",
+    "material": "Ceramic",
+    "thicknessMm": 6,
+    "boxCoverageM2": 0.99,
+    "tilesPerBox": 11,
+    "pricePerM2GBP": 32.00,
+    "pricePerBoxGBP": 31.68,
+    "samplePriceGBP": 2.49,
+    "images": [
+      {
+        "url": "https://imagedelivery.net/demo/penny-white-1.jpg",
+        "alt": "White Penny Round Mosaic Tiles - Vintage Bathroom Feature Wall",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/penny-white-2.jpg",
+        "alt": "White Penny Round Mosaic Tiles - Kitchen Backsplash",
+        "width": 800,
+        "height": 600
+      },
+      {
+        "url": "https://imagedelivery.net/demo/penny-white-installed.jpg",
+        "alt": "White Penny Round Mosaic Tiles - Installation Detail",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "seo": {
+      "title": "White Penny Round Mosaic Tiles | Vintage Style Ceramic | Tile Amore",
+      "description": "Classic white penny round mosaic tiles. Perfect for vintage-style bathrooms and kitchen backsplashes. Easy to install sheet format."
+    },
+    "stockStatus": "in_stock",
+    "variants": [
+      {
+        "id": "penny-white-m2",
+        "title": "Per m² (11 sheets)",
+        "sku": "MOS-PEN-WHT-001"
+      }
+    ],
+    "breadcrumb": ["Tiles", "Mosaic", "White Penny Round Mosaic Tiles"]
+  }
+]
